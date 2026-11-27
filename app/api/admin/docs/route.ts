@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { listDocs, saveDoc, deleteDoc, getById, usingSupabase } from '@/lib/store';
-import { metaConfigured } from '@/lib/meta';
+import { metaStatus } from '@/lib/metaConfig';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,8 +11,8 @@ export async function GET(req: Request) {
   const id = u.searchParams.get('id');
   try {
     if (id) return NextResponse.json(await getById(id));
-    if (c === '__status') return NextResponse.json({ usingSupabase, meta: metaConfigured, ai: Boolean(process.env.ANTHROPIC_API_KEY) });
-    if (!c) return NextResponse.json({ error: 'collection required' }, { status: 400 });
+    if (c === '__status') return NextResponse.json({ usingSupabase, meta: await metaStatus(), ai: Boolean(process.env.ANTHROPIC_API_KEY) });
+    if (!c || c === 'system') return NextResponse.json({ error: 'collection required' }, { status: 400 });
     return NextResponse.json(await listDocs(c));
   } catch (e: any) {
     return NextResponse.json({ error: e.message }, { status: 500 });

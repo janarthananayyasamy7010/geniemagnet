@@ -127,7 +127,7 @@ export default async function Home() {
             <h2 className="h2">{h.reelsTitle}</h2>
             <div>
               <p className="lede">{h.reelsIntro}</p>
-              {s.instagram && <a href={s.instagram} target="_blank" rel="noopener noreferrer" className="link inline-block mt-4 font-semibold">Follow @{s.instagramHandle || 'genie.magnet'}</a>}
+              {s.instagram && <a href={s.instagram} target="_blank" rel="noopener noreferrer" className="link inline-block mt-4 font-semibold">Follow @{s.instagramHandle || 'genie_magnet'}</a>}
             </div>
           </div>
           <Reels handle={s.instagramHandle} profileUrl={s.instagram} pinned={reels.map((r) => r.data.url).filter(Boolean)} />

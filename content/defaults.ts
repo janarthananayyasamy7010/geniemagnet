@@ -26,8 +26,8 @@ export const defaultSettings = {
   mapsUrl: 'https://maps.google.com/?q=Geniemagnet+Erode',
   hours: 'Mon–Sat, 10:00–19:00 IST',
 
-  instagram: 'https://www.instagram.com/genie.magnet/',
-  instagramHandle: 'genie.magnet',
+  instagram: 'https://www.instagram.com/genie_magnet/',
+  instagramHandle: 'genie_magnet',
   facebook: '',
   linkedin: '',
   youtube: '',
@@ -95,7 +95,7 @@ export const defaultHome = {
   engineSteps: ['Shoot', 'Post', 'Launch', 'Learn', 'Reshoot'],
 
   reelsTitle: 'Straight from our camera',
-  reelsIntro: 'The latest reels from @genie.magnet — the same creative that powers our clients’ campaigns.',
+  reelsIntro: 'The latest reels from @genie_magnet — the same creative that powers our clients’ campaigns.',
 
   msmeTitle: 'Our mission starts with MSMEs',
   msmeBody:

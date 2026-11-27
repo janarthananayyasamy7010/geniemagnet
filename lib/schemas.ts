@@ -58,7 +58,7 @@ export const settingsFields: Field[] = [
   { name: 'hours', label: 'Working hours', type: 'text', group: 'Contact' },
 
   { name: 'instagram', label: 'Instagram URL', type: 'url', group: 'Social' },
-  { name: 'instagramHandle', label: 'Instagram username (for reels)', type: 'text', group: 'Social', help: 'Reels are fetched automatically from this account once META_ACCESS_TOKEN and META_IG_USER_ID are set.' },
+  { name: 'instagramHandle', label: 'Instagram username (for reels)', type: 'text', group: 'Social', help: 'Reels load automatically from this account after you use Connect Instagram.' },
   { name: 'facebook', label: 'Facebook URL', type: 'url', group: 'Social' },
   { name: 'linkedin', label: 'LinkedIn URL', type: 'url', group: 'Social' },
   { name: 'youtube', label: 'YouTube URL', type: 'url', group: 'Social' },

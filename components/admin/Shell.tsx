@@ -12,7 +12,7 @@ const groups: { label: string; items: [string, string][] }[] = [
   { label: '', items: [['/admin', 'Overview']] },
   { label: 'Website', items: [['/admin/home', 'Homepage'], ['/admin/c/services', 'Services'], ['/admin/c/pages', 'Pages & policies'], ['/admin/c/cases', 'Case studies'], ['/admin/c/testimonials', 'Testimonials'], ['/admin/c/reels', 'Instagram reels'], ['/admin/c/faqs', 'FAQs']] },
   { label: 'Marketing', items: [['/admin/blog', 'Blog & SEO'], ['/admin/social', 'Social calendar'], ['/admin/leads', 'Leads']] },
-  { label: 'Settings', items: [['/admin/settings', 'Brand, contact & payments']] },
+  { label: 'Settings', items: [['/admin/settings', 'Brand, contact & payments'], ['/admin/connect', 'Connect Instagram']] },
 ];
 
 export default function Shell({ children }: { children: React.ReactNode }) {

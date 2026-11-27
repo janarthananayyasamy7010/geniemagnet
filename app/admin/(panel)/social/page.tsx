@@ -61,7 +61,7 @@ export default function Social() {
 
       <div className="px-5 lg:px-10 pb-16">
         {status && !status.meta.instagram && (
-          <p className="text-[13px] bg-amber-50 text-amber-800 rounded-xl px-4 py-3 mb-5">Auto-publishing is off until Meta is connected (see README → “Connect Instagram & Facebook”). Until then, use <b>Copy caption</b> and <b>Mark as posted</b>.</p>
+          <p className="text-[13px] bg-amber-50 text-amber-800 rounded-xl px-4 py-3 mb-5">Auto-publishing is off until Instagram is connected. <a href="/admin/connect" className="underline font-semibold">Connect Instagram</a>. Until then, use <b>Copy caption</b> and <b>Mark as posted</b>.</p>
         )}
         <div className="flex flex-wrap gap-3 items-center mb-5">
           <div className="grid grid-cols-2 gap-1 rounded-xl bg-white border border-line p-1 text-[13px]">

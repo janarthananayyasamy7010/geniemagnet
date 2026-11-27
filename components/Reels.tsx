@@ -11,13 +11,9 @@ export default async function Reels({ handle, profileUrl, pinned }: { handle?: s
   const url = profileUrl || (handle ? `https://www.instagram.com/${handle}/` : '');
   if (!url) return null;
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-5 rounded-[24px] border border-line bg-white p-6 lg:p-8 hover:border-gold transition-colors">
-      <GenieMark size={56} />
-      <span className="flex-1">
-        <span className="block font-serif text-2xl">@{handle || 'genie.magnet'}</span>
-        <span className="block text-muted text-[15px] mt-1">Watch our latest reels and client creatives on Instagram.</span>
-      </span>
-      <span className="btn btn-ink hidden sm:inline-flex">Open Instagram</span>
+    <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-ink gap-3">
+      <GenieMark size={22} light />
+      Watch our reels on Instagram @{handle || 'genie_magnet'}
     </a>
   );
 }

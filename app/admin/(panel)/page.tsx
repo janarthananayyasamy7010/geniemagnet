@@ -25,8 +25,8 @@ export default function Overview() {
   const setup: [boolean, string, string][] = [
     [d.status.usingSupabase, 'Database connected (Supabase)', 'Without it, edits are lost when the server restarts.'],
     [!!d.status.ai, 'AI writing assistant', 'Add ANTHROPIC_API_KEY.'],
-    [!!d.status.meta.instagram, 'Instagram reels feed and auto-publishing', 'Add META_ACCESS_TOKEN and META_IG_USER_ID.'],
-    [!!d.status.meta.facebook, 'Facebook auto-publishing', 'Add META_FB_PAGE_ID.'],
+    [!!d.status.meta.instagram, 'Instagram reels feed and auto-publishing', 'Open Connect Instagram.'],
+    [!!d.status.meta.facebook, 'Facebook auto-publishing', 'Connects together with Instagram.'],
   ];
   return (
     <>

@@ -43,15 +43,15 @@ Open **https://geniemagnet.com/admin** and sign in with `ADMIN_PASSWORD`.
 ## 2. Before you announce the site — fill these in the dashboard
 
 **Dashboard → Brand, contact & payments**
-- Already filled in: office phone +91 98942 63690 (also used for the WhatsApp button), support@geniemagnet.com, Instagram @genie.magnet
+- Already filled in: office phone +91 98942 63690 (also used for the WhatsApp button), support@geniemagnet.com, Instagram @genie_magnet
 - Instagram, Facebook, LinkedIn, YouTube, Justdial links
-- **AI Audit Session fee** — ₹15,000 for India. The international price ($299) is a placeholder; change it if needed.
+- **AI Audit Session fee** — ₹15,000 in India, $299 for international clients.
 - **Razorpay payment link** (Razorpay → Payment Links / Payment Pages) and **Stripe or PayPal link** for international clients
 - Booking calendar link (Calendly / Cal.com)
 - Google Analytics 4 ID, Meta Pixel ID, Search Console verification code
 - Founder photo
 
-**Instagram reels** load automatically from **@genie.magnet** on the homepage and Work page as soon as Meta is connected (section 4) — newest first, refreshed every hour, playing right on the site. Until then visitors see a link to your profile. To pin specific reels, add their links in Dashboard → Instagram reels.
+**Instagram reels** load automatically from **@genie_magnet** on the homepage and Work page as soon as you click **Connect Instagram** in the dashboard (section 4) — newest first, refreshed every hour, playing right on the site. Until then visitors see a button that opens your Instagram page. To pin specific reels, add their links in Dashboard → Instagram reels.
 
 **Dashboard → Case studies / Testimonials** — add real client results (with permission). These sections stay hidden until you add something.
 
@@ -78,16 +78,14 @@ Changes appear on the live site within about a minute.
 ### AI writing assistant
 Get an API key at **console.anthropic.com** → add `ANTHROPIC_API_KEY` in Vercel → redeploy. This turns on *Write with AI*, *Fix & optimise with AI* and *Generate with AI*.
 
-### Connect Instagram & Facebook (auto-publishing)
-1. Your Instagram must be a **Business** or **Creator** account linked to a Facebook Page.
-2. At **developers.facebook.com** create an app (type *Business*), add **Instagram Graph API** and **Facebook Login**.
-3. In the **Graph API Explorer**, generate a token with `instagram_basic`, `instagram_content_publish`, `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, then exchange it for a **long-lived Page access token**.
-4. Find your Page ID and Instagram Business Account ID (`GET /me/accounts`, then `GET /{page-id}?fields=instagram_business_account`).
-5. Add `META_ACCESS_TOKEN`, `META_FB_PAGE_ID`, `META_IG_USER_ID` in Vercel → redeploy.
+### Connect Instagram & Facebook (reels feed + auto-publishing)
+Open **Dashboard → Connect Instagram**. It shows the steps:
+1. Make @genie_magnet a **Professional (Business)** account linked to your Facebook Page.
+2. Create a free app at **developers.facebook.com** (type *Business*), add **Facebook Login for Business** and **Instagram Graph API**, and add the redirect URL shown on the Connect page.
+3. Put the **App ID** and **App secret** in Vercel as `META_APP_ID` and `META_APP_SECRET`, then redeploy.
+4. Click **Connect with Facebook** and approve. Done — reels appear on the site within an hour and calendar posts can publish automatically.
 
-The same connection powers the automatic reels feed on the website.
-
-Instagram needs a public image or video URL — upload media in the post editor and it is hosted for you. LinkedIn and YouTube stay manual (copy the caption).
+You can also paste an access token on the same page instead. Instagram needs a public image or video for each post — upload media in the post editor and it is hosted for you. LinkedIn and YouTube stay manual (copy the caption).
 
 ### Run the scheduler more often
 Vercel's free plan runs `/api/cron/publish` once a day (9:00 am IST). For posts at exact times, create a free job at **cron-job.org** that calls

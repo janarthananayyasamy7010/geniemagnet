@@ -1,4 +1,5 @@
 import 'server-only';
+import { getMetaConfig } from './metaConfig';
 
 export type IgMedia = { id: string; permalink: string; type: string; src?: string; thumb?: string; caption: string; timestamp: string };
 
@@ -6,13 +7,13 @@ const V = process.env.META_GRAPH_VERSION || 'v23.0';
 const FIELDS = 'id,media_type,media_product_type,media_url,thumbnail_url,permalink,caption,timestamp';
 
 /**
- * Latest reels/videos from the connected Instagram Business account (@genie.magnet).
- * Uses the same META_ACCESS_TOKEN + META_IG_USER_ID as auto-publishing. Cached for an hour.
+ * Latest reels/videos from the connected Instagram Business account (@genie_magnet).
+ * Uses the Meta connection made in Dashboard → Connect Instagram (or env vars). Cached for an hour.
  * If `username` differs from the connected account, Business Discovery is used to read that public business profile.
  */
 export async function getInstagramReels(username?: string, limit = 9): Promise<IgMedia[]> {
-  const token = process.env.META_ACCESS_TOKEN;
-  const ig = process.env.META_IG_USER_ID;
+  const c = await getMetaConfig().catch(() => null);
+  const token = c?.token, ig = c?.igUserId;
   if (!token || !ig) return [];
   try {
     let items: any[] = [];
