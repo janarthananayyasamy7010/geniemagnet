@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { api, Doc, fmtDate } from '@/components/admin/api';
 import { PageHead, toast } from '@/components/admin/Shell';
 
-const stages = ['New', 'Contacted', 'Paid session', 'Proposal sent', 'Won', 'Not a fit'];
+const stages = ['New', 'Qualified', 'Contacted', 'Paid session', 'Proposal sent', 'Won', 'Not a fit'];
 
 export default function Leads() {
   const [docs, setDocs] = useState<Doc[] | null>(null);
@@ -38,7 +38,8 @@ export default function Leads() {
                 <button onClick={() => setOpen(open === d.id ? null : d.id)} className="w-full text-left flex flex-wrap items-center gap-x-4 gap-y-1 p-4 lg:p-5">
                   <span className="font-semibold">{d.data.name}</span>
                   <span className="text-[13px] text-muted">{d.data.company}</span>
-                  <span className="text-[12px] rounded-full bg-slate-100 px-2 py-0.5">{d.data.source}</span>
+                  <span className="text-[12px] rounded-full bg-slate-100 px-2 py-0.5">{d.data.source === 'branding' ? 'Personal branding' : d.data.source}</span>
+                  {typeof d.data.fitScore === 'number' && <span className={`text-[12px] font-bold rounded-full px-2 py-0.5 ${d.data.fitScore >= 7 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>Fit {d.data.fitScore}/9</span>}
                   <span className="text-[13px] text-muted ml-auto">{fmtDate(d.created_at)}</span>
                   <span className="text-[12px] font-semibold rounded-full bg-blue/10 text-blue px-2.5 py-1">{d.data.stage || 'New'}</span>
                 </button>
@@ -50,6 +51,12 @@ export default function Leads() {
                       {d.data.country && <p>Country: {d.data.country}</p>}
                       {d.data.revenue && <p>Revenue: {d.data.revenue}</p>}
                     </div>
+                    {d.data.answers && (
+                      <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-2 rounded-xl bg-slate-50 p-3 text-[13px]">
+                        {Object.entries(d.data.answers as Record<string, string>).map(([k, v]) => <div key={k}><dt className="text-muted capitalize">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
+                      </dl>
+                    )}
+                    {d.data.website && <p><a className="text-blue break-all" href={d.data.website} target="_blank">{d.data.website}</a></p>}
                     {d.data.message && <p className="whitespace-pre-line rounded-xl bg-slate-50 p-3">{d.data.message}</p>}
                     <div className="flex flex-wrap gap-3 items-center">
                       <label className="text-[13px] font-semibold">Stage <select value={d.data.stage || 'New'} onChange={(e) => update(d, { stage: e.target.value })} className="input !min-h-[38px] !w-auto ml-2">{stages.map((s) => <option key={s}>{s}</option>)}</select></label>

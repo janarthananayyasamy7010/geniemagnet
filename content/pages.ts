@@ -1,5 +1,29 @@
-const updated = '27 November 2026';
-const biz = 'Geniemagnet, 2nd Floor, 92/2, Ramakrishna Nagar, Aapakudal, Erode, Tamil Nadu 638315, India';
+import { landingPages } from './landing';
+
+const updated = '28 November 2026';
+const biz = '{{legalName}}, {{address}}';
+const contactLine = 'Email: {{email}} · Phone: {{phone}} · Address: {{address}} · Hours: {{hours}}';
+
+const refundCore = `## No refunds for services
+Geniemagnet provides custom professional services — consulting, strategy, creative production, software setup and marketing management. Our team allocates time and starts work as soon as a payment is received. **All payments are therefore final and non-refundable**, including fees for the AI Audit Session and other consultations, retainers and programmes, project and setup fees, software licences, and shoot or production fees. This applies whether or not the full service is used, a scheduled session is attended, or a particular result is achieved.
+
+## Payment errors are always corrected
+If you were **charged twice** for the same invoice, or **money was debited but the payment failed**, write to {{email}} with the transaction ID within 7 days. After verification, the duplicate or failed amount is returned to the **original payment method within 5–7 working days**. Banks may take a few additional days to show the credit.
+
+## If we cannot deliver
+If Geniemagnet is unable to start or complete a paid service for reasons on our side, we will offer to reschedule the work or provide an equivalent service of the same value. If neither is acceptable to you, the unused portion of the fee will be refunded to the original payment method within 7 working days.
+
+## Advertising spend
+Money paid directly to Meta, Google or other platforms for advertising is governed by their own policies and cannot be refunded by us.`;
+
+const cancelCore = `## Orders cannot be cancelled once paid
+Once a payment has been made for any Geniemagnet service, the order is confirmed and work begins. **Paid orders cannot be cancelled**, and no refund or credit is issued for unused portions of a paid period.
+
+## Rescheduling a consultation
+You may reschedule the AI Audit Session or any paid consultation **once**, by informing us at least 24 hours before the scheduled time at {{email}} or {{phone}}. Sessions missed without notice, or a second reschedule request, are treated as delivered.
+
+## Ending a monthly retainer or programme
+Retainers and programmes run for the paid period. To stop renewing, give written notice at least 15 days before the next billing date. The current paid period is delivered in full and is not refundable. Fixed-term programmes (for example, a 6-month personal branding programme) continue for the agreed term.`;
 
 const legal = [
   {
@@ -8,40 +32,40 @@ const legal = [
     intro: 'How Geniemagnet collects, uses and protects your information.',
     body: `*Last updated: ${updated}*
 
-This policy explains how **Geniemagnet** ("we", "us") handles personal information when you visit geniemagnet.com, contact us, book a consultation or use our services. Our registered place of business is ${biz}.
+This website, geniemagnet.com, is owned and operated by **${biz}** ("Geniemagnet", "we", "us"). This policy explains how we handle personal information when you visit the website, contact us, book a consultation or use our services.
 
 ## Information we collect
-- **Information you give us:** name, email, phone/WhatsApp number, company details, and anything you write in forms, intake questionnaires or messages.
-- **Payment information:** payments are processed by third-party gateways such as Razorpay, Stripe or PayPal. We receive confirmation of payment and limited details (name, email, amount, transaction ID). **We never see or store your full card, UPI PIN or bank credentials.**
+- **Information you give us:** name, email, phone/WhatsApp number, company details, and anything you write in forms, applications or messages.
+- **Payment information:** payments are processed by secure third-party payment gateways such as Razorpay, Stripe or PayPal. We receive confirmation of payment and limited details (name, email, phone, amount, transaction ID). **We never see or store your full card number, CVV, UPI PIN or net-banking credentials.**
 - **Usage data:** pages visited, device and browser type, approximate location and referral source, collected through cookies and analytics tools such as Google Analytics and Meta Pixel.
 
 ## How we use it
 - To respond to enquiries and deliver the services you purchase
-- To schedule consultations and send related reminders by email or WhatsApp
+- To schedule consultations and send related reminders by email, SMS or WhatsApp
 - To issue invoices and meet tax and legal obligations
 - To improve our website and measure advertising performance
-- To send updates and insights you have opted into (you can unsubscribe at any time)
+- To send updates you have opted into (you can unsubscribe at any time)
 
 ## Sharing
-We do not sell your personal information. We share it only with service providers who help us operate — payment gateways, hosting, CRM, email/WhatsApp providers, analytics and advertising platforms — and only as needed for those purposes, or when required by law.
+We do not sell or rent your personal information. We share it only with service providers who help us operate — payment gateways, hosting, CRM, email/WhatsApp providers, analytics and advertising platforms — and only as needed for those purposes, or when required by law.
 
 ## Cookies
 We use essential cookies to run the site and analytics/advertising cookies to understand traffic and measure campaigns. You can disable cookies in your browser; some features may not work as intended.
 
 ## Data retention and security
-We keep information only as long as needed for the purposes above or as required by law, and protect it with reasonable technical and organisational safeguards. No method of transmission over the internet is completely secure.
+We keep information only as long as needed for the purposes above or as required by law, and protect it with reasonable technical and organisational safeguards.
 
 ## Your rights
-You may request access to, correction of, or deletion of your personal data, and withdraw consent to marketing, by writing to us. Where applicable law (including India's Digital Personal Data Protection Act, 2023, the GDPR or similar laws) gives you additional rights, we will honour them.
+You may request access to, correction of, or deletion of your personal data, and withdraw consent to marketing, by writing to {{email}}. Where applicable law (including India's Digital Personal Data Protection Act, 2023, the Information Technology Act, 2000 and its rules, or the GDPR) gives you additional rights, we will honour them.
 
-## International clients
-We serve clients outside India. By using our services you understand that your information may be processed in India and in the countries where our service providers operate.
+## Grievance officer
+In line with the Information Technology Act, 2000 and its rules, our grievance officer is **{{founder}}**, reachable at {{email}} or {{phone}}. We acknowledge complaints within 48 hours and aim to resolve them within 30 days.
 
 ## Children
 Our services are intended for businesses and adults. We do not knowingly collect data from anyone under 18.
 
-## Changes and contact
-We may update this policy from time to time; the date above shows the latest version. Questions? Contact us through the [contact page](/contact).`,
+## Contact
+${contactLine}`,
   },
   {
     slug: 'terms-and-conditions',
@@ -49,87 +73,85 @@ We may update this policy from time to time; the date above shows the latest ver
     intro: 'The terms that apply when you use our website or purchase our services.',
     body: `*Last updated: ${updated}*
 
-These terms govern your use of geniemagnet.com and any services purchased from **Geniemagnet**, ${biz}. By using the website or making a payment, you agree to them.
+These terms govern your use of geniemagnet.com and any services purchased from **${biz}** ("Geniemagnet", "we", "us"). By using the website or making a payment, you agree to them.
 
 ## Our services
-Geniemagnet provides professional services including AI consulting, business automation, CRM and WhatsApp automation, learning management systems, authority marketing, personal branding, video and creative production, Meta (Facebook/Instagram) advertising management and website development. The scope, deliverables, timelines and fees of each engagement are set out in a proposal, quotation or invoice ("Agreement").
+Geniemagnet provides professional services including AI consulting, business automation, CRM and WhatsApp automation, learning management systems, authority marketing and personal branding, video and creative production, Facebook and Instagram advertising management, and website development. The scope, deliverables, timelines and fees of each engagement are set out on our website, in a proposal, quotation or invoice ("Agreement").
 
-## Payments
-- Fees are payable in advance unless the Agreement says otherwise, in INR for Indian clients and in USD or another agreed currency for international clients.
-- Prices exclude applicable taxes (such as GST), which are added where required.
-- Advertising budgets paid to Meta, Google or other platforms are separate from our fees and are paid directly to those platforms or reimbursed as stated in the Agreement.
-- Payments are processed securely by third-party gateways. Late or failed payments may pause work.
+## Prices and payments
+- All prices on the website are in **Indian Rupees (INR)** unless stated otherwise. International clients may be billed in USD.
+- Fees are payable in advance unless the Agreement says otherwise. Applicable taxes such as GST are added where required.
+- Payments are processed securely by third-party payment gateways (such as Razorpay). By paying, you also agree to the gateway's terms.
+- Advertising budgets paid to Meta, Google or other platforms are separate from our fees.
+- Late or failed payments may pause work.
 
-## No refunds, no cancellations
-Because our services are custom and work begins immediately, **all payments are non-refundable and engagements cannot be cancelled once paid for**. Please read our [Refund Policy](/refund-policy) and [Cancellation Policy](/cancellation-policy).
+## Cancellation and refunds
+Because our services are custom and work begins immediately, paid orders cannot be cancelled and fees are non-refundable, except for duplicate or failed payments and cases where we cannot deliver. Full details are in our [Cancellation & Refund Policy](/cancellation-and-refund-policy).
+
+## Delivery
+Services are delivered digitally or in person as described in our [Shipping & Delivery Policy](/shipping-and-delivery-policy). No physical goods are shipped.
 
 ## Client responsibilities
-You agree to provide accurate information, timely access to accounts, approvals and materials, and to ensure that content you supply does not infringe anyone's rights. Delays in providing these may extend timelines without reducing fees.
+You agree to provide accurate information, timely access to accounts, approvals and materials, and to ensure that content you supply does not infringe anyone's rights. For production services, you agree to make yourself available for scheduled shoots. Delays on your side may extend timelines without reducing fees.
 
 ## Results
-Marketing, advertising and AI outcomes depend on many factors outside our control, including market conditions, platform algorithms, your offer and your team's execution. **We do not guarantee specific revenue, leads, rankings, followers or other results.** Any figures shared are illustrative or based on past work.
+Marketing, advertising and AI outcomes depend on many factors outside our control, including market conditions, platform algorithms, your offer and your team's execution. **We do not guarantee specific revenue, leads, rankings, followers or other results.**
 
 ## Intellectual property
-On full payment, you own the final deliverables created specifically for you. We retain ownership of our pre-existing tools, frameworks (including the A.T.T.R.A.C.T. Framework and MOMM), templates and know-how, and may display non-confidential work in our portfolio unless you ask us not to in writing. Software licences (such as LMS or CRM platforms) are governed by their own licence terms.
+On full payment, you own the final deliverables created specifically for you. We retain ownership of our pre-existing tools, frameworks (including the A.T.T.R.A.C.T. Framework and MOMM), templates and know-how, and may display non-confidential work in our portfolio unless you ask us not to in writing. Software platforms are licensed under their own terms.
 
-## Third-party platforms
-We work with platforms such as Meta, Google, WhatsApp and software providers. We are not responsible for their outages, policy changes, account restrictions or charges.
-
-## Confidentiality
-Both parties will keep confidential information received during an engagement private, except where disclosure is required by law.
+## Chargebacks
+If you raise a chargeback or payment dispute for a service that has been delivered or started, we may share records of the engagement with the payment gateway and bank, and suspend ongoing work until the dispute is resolved.
 
 ## Limitation of liability
-To the maximum extent permitted by law, our total liability for any claim relating to a service is limited to the fees you paid for that specific service in the three months before the claim. We are not liable for indirect or consequential losses, including lost profits or data.
+To the maximum extent permitted by law, our total liability for any claim relating to a service is limited to the fees you paid for that specific service in the three months before the claim. We are not liable for indirect or consequential losses.
 
 ## Governing law
 These terms are governed by the laws of India. Courts in Erode, Tamil Nadu have exclusive jurisdiction.
 
 ## Contact
-Questions about these terms can be sent through our [contact page](/contact).`,
+${contactLine}`,
+  },
+  {
+    slug: 'cancellation-and-refund-policy',
+    title: 'Cancellation & Refund Policy',
+    intro: 'Paid orders cannot be cancelled and service fees are non-refundable. Duplicate or failed payments are always returned.',
+    body: `*Last updated: ${updated}*
+
+This policy applies to all payments made to **${biz}** through geniemagnet.com, payment links or invoices.
+
+${cancelCore}
+
+${refundCore}
+
+## How to reach us
+${contactLine}`,
   },
   {
     slug: 'refund-policy',
     title: 'Refund Policy',
-    intro: 'All fees for our services are non-refundable.',
+    intro: 'Service fees are non-refundable. Duplicate or failed payments are always returned.',
     body: `*Last updated: ${updated}*
 
-Geniemagnet provides custom professional services — consulting, strategy, creative production, software setup and marketing management. Our team allocates time and begins work as soon as a payment is received.
+This policy applies to all payments made to **${biz}**. See also our [Cancellation & Refund Policy](/cancellation-and-refund-policy).
 
-## No refunds
-**All payments made to Geniemagnet are final and non-refundable**, including fees for the AI Audit Session and other consultations, retainers, project fees, setup fees, software licences, and production or shoot fees. This applies whether or not you use the full service, attend a scheduled session, or achieve a particular result.
-
-## Payment errors
-If you were charged twice for the same invoice, or an amount was debited but the payment failed, contact us with the transaction ID within 7 days. After verification, the duplicate or failed amount will be returned to the original payment method within 7–10 working days. This is a correction of a payment error, not a refund of services.
-
-## Advertising spend
-Money paid directly to Meta, Google or other platforms for advertising is governed by those platforms' own policies and cannot be refunded by us.
-
-## Before you pay
-Please read the proposal, this policy and our [Terms & Conditions](/terms-and-conditions), and ask any questions before making a payment. Making a payment confirms that you have read and accepted this policy.
+${refundCore}
 
 ## Contact
-For payment-related queries, reach us through the [contact page](/contact).`,
+${contactLine}`,
   },
   {
     slug: 'cancellation-policy',
     title: 'Cancellation Policy',
-    intro: 'Paid engagements cannot be cancelled. Consultation sessions may be rescheduled once.',
+    intro: 'Paid orders cannot be cancelled. Consultations may be rescheduled once.',
     body: `*Last updated: ${updated}*
 
-## Engagements cannot be cancelled once paid for
-Once a payment has been made for any Geniemagnet service — consultation, project, retainer period or software setup — the order is confirmed and **cannot be cancelled**. No refund or credit is issued for unused portions of a paid period.
+This policy applies to all services purchased from **${biz}**. See also our [Cancellation & Refund Policy](/cancellation-and-refund-policy).
 
-## Rescheduling a consultation
-You may reschedule the AI Audit Session or any paid consultation **once**, by informing us at least 24 hours before the scheduled time. Sessions missed without notice, or a second reschedule request, are treated as delivered.
-
-## Ending a monthly retainer
-Retainers run in paid periods. To stop renewing, give written notice at least 15 days before the next billing date. The current paid period continues to be delivered in full and is not refundable.
-
-## If we cannot deliver
-In the rare case that Geniemagnet is unable to start or continue an engagement for reasons on our side, we will offer to reschedule the work or provide an equivalent service of the same value.
+${cancelCore}
 
 ## Contact
-To reschedule or give notice, contact us through the [contact page](/contact).`,
+${contactLine}`,
   },
   {
     slug: 'shipping-and-delivery-policy',
@@ -137,20 +159,20 @@ To reschedule or give notice, contact us through the [contact page](/contact).`,
     intro: 'All our services are delivered digitally or in person. Nothing is physically shipped.',
     body: `*Last updated: ${updated}*
 
-Geniemagnet sells professional services, not physical goods. **No products are shipped.**
+**${biz}** sells professional services, not physical goods. **No products are shipped**, and no shipping charges apply.
 
-## How services are delivered
-- **Consultations and the AI Audit Session:** delivered online by video call (or in person at our Erode office by arrangement). A booking link is sent by email or WhatsApp within 24 working hours of payment.
-- **Reports, roadmaps and documents:** delivered by email or shared drive within the timeline stated in your proposal.
-- **Software (LMS, CRM, WhatsApp automation, websites):** delivered as access to the configured platform, with login credentials and handover training.
-- **Video and creative production:** shoots happen on the agreed dates and locations; edited files are delivered digitally.
+## How and when services are delivered
+- **AI Audit Session and consultations:** delivered online by video call (or in person at our Erode office by arrangement). The booking link and intake form are sent to your email or WhatsApp **within 1 working day** of payment, and the session is scheduled within **7 working days** at a mutually convenient time.
+- **Reports, roadmaps and documents:** delivered by email or shared drive within the timeline stated in your proposal (typically 7–14 working days).
+- **Software (LMS, CRM, WhatsApp automation, websites):** delivered as access to the configured platform with login credentials and handover training, within the timeline in your proposal.
+- **Video and creative production:** shoots take place on agreed dates; edited files are delivered digitally, typically within 7 working days of each shoot.
 - **Advertising management:** delivered through your own ad accounts, with regular reports.
 
-## Timelines
-Delivery timelines are set in each proposal or invoice. They depend on you providing information, access and approvals on time.
+## Delays
+Timelines depend on you providing information, access and approvals on time. If we expect a delay on our side, we will inform you in advance.
 
 ## Contact
-If you have not received a booking link or deliverable on time, contact us through the [contact page](/contact).`,
+If you have not received a booking link or deliverable on time, contact us: ${contactLine}`,
   },
   {
     slug: 'disclaimer',
@@ -162,9 +184,9 @@ The content on geniemagnet.com — including articles, videos, examples and case
 
 Results described on this website reflect specific clients and circumstances. **They are not typical and are not a promise of what you will achieve.** Business outcomes depend on your market, offer, budget, team and execution, as well as on third-party platforms outside our control.
 
-Names of third-party platforms and tools (such as Meta, Facebook, Instagram, WhatsApp and Google) are trademarks of their owners. Geniemagnet is not affiliated with or endorsed by them.
+Names of third-party platforms and tools (such as Meta, Facebook, Instagram, WhatsApp, Google and Razorpay) are trademarks of their owners. Geniemagnet is not affiliated with or endorsed by them. Tools we recommend are suggestions; please evaluate them for your own needs.
 
-We may link to external websites for convenience. We are not responsible for their content or policies.`,
+This website is operated by ${biz}.`,
   },
 ];
 
@@ -273,7 +295,8 @@ We begin with the paid AI Audit Session to find which of these will pay back fir
 ];
 
 export const pages = [
-  ...legal.map((p) => ({ ...p, kind: 'legal', ctaText: '', ctaHref: '', keyword: '', seoTitle: `${p.title} | Geniemagnet`, seoDescription: p.intro })),
+  ...legal.map((p) => ({ ...p, kind: 'legal', ctaText: '', ctaHref: '', keyword: '', seoTitle: `${p.title} | Geniemagnet`, seoDescription: p.intro, rev: 2 })),
+  ...landingPages.map((p) => ({ kind: 'landing', ...p, seoTitle: `${p.title.replace(/\*/g, '')} | Geniemagnet`.slice(0, 70), seoDescription: p.intro.slice(0, 158), rev: 2 })),
   ...regions.map((r) => ({
     slug: r.slug,
     title: r.title,

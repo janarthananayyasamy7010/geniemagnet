@@ -3,6 +3,7 @@ export const defaultSettings = {
   tagline: 'AI consulting, systems and growth for owner-led brands',
   description:
     'Geniemagnet is an AI consulting and growth firm. We audit your business, automate its workflows, build CRM, LMS and WhatsApp systems, and grow demand with creative-led Meta ads. Serving coaches, consultants and founders in India and worldwide.',
+  legalName: 'Geniemagnet',
   founder: 'Janarthanan A.',
   foundedYear: '2018',
   founderPhoto: '',
@@ -40,6 +41,10 @@ export const defaultSettings = {
   razorpayLink: '',
   stripeLink: '',
   calendarLink: '',
+  platformName: 'GenieConnect',
+  platformUrl: 'https://genieconnect.in',
+  financeName: 'Kanakapulli',
+  financeUrl: 'https://kanakapulli.in',
   googleRating: '5.0',
   googleReviewsUrl: '',
   consultCredit: 'The full fee is credited to your first engagement if you work with us within 30 days.',
@@ -56,7 +61,7 @@ export const defaultHome = {
   heroKicker: 'AI consulting & growth for founder-led brands',
   heroTitle: 'Build a business that *runs without you.*',
   heroSubtitle:
-    'We audit how your company works, rebuild it with AI and automation, and keep it full of demand with video-led Meta ads. For coaches, consultants, CEOs and established brands in India and worldwide.',
+    'We audit how your company works, rebuild it with AI and automation, build your personal brand, and keep demand flowing with video-led Meta ads. For founders, doctors, coaches and CEOs across Tamil Nadu, India and the Tamil world.',
   heroPrimaryCta: 'Book your AI audit',
   heroPrimaryHref: '/consultation',
   heroSecondaryCta: 'See what we build',
@@ -75,18 +80,31 @@ export const defaultHome = {
     { value: '6', label: 'AI & growth services' },
     { value: '24/7', label: 'AI systems at work for clients' },
   ],
-  proofPoints: ['India', 'UAE', 'United Kingdom', 'United States', 'Australia'],
+  proofPoints: ['Tamil Nadu', 'India', 'Singapore', 'Malaysia', 'UAE', 'UK', 'USA', 'Canada'],
 
   logosTitle: 'Trusted by founders and brands',
 
   statementText: 'Most companies are capped at the owner’s calendar. Every lead, every approval and every follow-up runs through one person. We fix that in the right order — *audit, systems, then demand* — until the business runs without you.',
   bigMarqueeRows: ['Audit, Automate, Amplify', 'AI, Authority, Ads'],
 
+  searchTitle: 'What do you want to *grow?*',
+
+  howTitle: 'How it *works*',
+  howIntro: 'Three core services, one way of working: diagnose first, build properly, then keep improving every month.',
+
+  tamilTitle: 'Tamil-first. *Worldwide.*',
+  tamilBody: 'Most of our clients speak to Tamil audiences — and so do we. We script, shoot and run campaigns in Tamil, English or the natural mix your customers actually speak. From Erode, Chennai, Coimbatore and Madurai to Tamil communities in Singapore, Malaysia, Dubai, London, Toronto and Sydney, Tamil-speaking founders and professionals choose us because we understand their audience.',
+  tamilLine: 'தமிழில் பேசுவோம். உலகம் முழுவதும் வளர்வோம்.',
+  tamilPlaces: ['Chennai', 'Coimbatore', 'Madurai', 'Erode', 'Tiruchirappalli', 'Salem', 'Tiruppur', 'Singapore', 'Kuala Lumpur', 'Dubai', 'London', 'Toronto', 'New Jersey', 'Sydney', 'Colombo'],
+
+  toolsTitle: 'Software we build on and *recommend*',
+  toolsIntro: 'We do not stitch together a dozen subscriptions. Most of what we build runs on our own platform.',
+
   pillarsTitle: 'We *specialise* in',
   pillars: [
     { icon: 'brain', title: 'AI consulting & automation', text: 'We audit your business and install AI assistants, CRM and workflows so the company runs on systems — not on you.', href: '/services/ai-consulting' },
-    { icon: 'crown', title: 'Authority & personal branding', text: 'For coaches, consultants, CEOs and founders who want to be the obvious name in their category.', href: '/services/authority-marketing-personal-branding' },
-    { icon: 'play', title: 'Video-led Meta ads', text: 'Our in-house crew shoots the creatives that power your Facebook and Instagram campaigns — and keeps shooting what works.', href: '/services/meta-ads-creative-production' },
+    { icon: 'crown', title: 'Authority & personal branding', text: 'A 6-month programme with around 15 reels a month, in Tamil and English, for leaders who want to be the obvious name in their field.', href: '/services/authority-marketing-personal-branding' },
+    { icon: 'play', title: 'Video ads across Tamil Nadu', text: 'Our in-house crew shoots Tamil video creatives that power your Facebook and Instagram campaigns — and keeps shooting what works.', href: '/services/meta-ads-creative-production' },
   ],
 
   methodTitle: 'The *5A Genie Method*',
@@ -145,7 +163,7 @@ export const defaultHome = {
   thesisTitle: 'Most companies are capped at the owner’s calendar.',
   thesisBody: '',
 
-  sectionOrder: ['logos', 'statement', 'pillars', 'method', 'services', 'milestones', 'engine', 'bigmarquee', 'difference', 'results', 'founder', 'consult', 'faq', 'journal', 'finalcta'],
+  sectionOrder: ['search', 'logos', 'statement', 'pillars', 'howitworks', 'method', 'tamil', 'services', 'milestones', 'engine', 'bigmarquee', 'difference', 'tools', 'results', 'founder', 'consult', 'faq', 'journal', 'finalcta'],
 
   seoTitle: 'Geniemagnet — AI Consulting, Automation & Growth for Coaches and Founders',
   seoDescription:

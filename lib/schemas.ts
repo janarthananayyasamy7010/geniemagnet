@@ -34,7 +34,8 @@ export const settingsFields: Field[] = [
   { name: 'brandName', label: 'Brand name', type: 'text', group: 'Brand' },
   { name: 'tagline', label: 'Tagline', type: 'text', group: 'Brand' },
   { name: 'description', label: 'Default meta description', type: 'textarea', group: 'Brand' },
-  { name: 'founder', label: 'Founder name', type: 'text', group: 'Brand' },
+  { name: 'legalName', label: 'Legal business name (exactly as on your Razorpay / GST account)', type: 'text', group: 'Brand', help: 'Shown in every policy page as the operator of the website.' },
+  { name: 'founder', label: 'Founder name (also listed as grievance officer)', type: 'text', group: 'Brand' },
   { name: 'foundedYear', label: 'Founded year', type: 'text', group: 'Brand' },
   { name: 'founderPhoto', label: 'Founder photo', type: 'image', group: 'Brand' },
   { name: 'announcement', label: 'Top bar announcement (leave empty to hide)', type: 'text', group: 'Brand' },
@@ -75,6 +76,11 @@ export const settingsFields: Field[] = [
   { name: 'googleReviewsUrl', label: 'Google reviews link', type: 'url', group: 'Contact' },
   { name: 'consultCredit', label: 'Fee credit note', type: 'text', group: 'Paid consultation' },
 
+  { name: 'platformName', label: 'Our software platform (LMS, CRM, automation)', type: 'text', group: 'Software we use & recommend' },
+  { name: 'platformUrl', label: 'Platform website', type: 'url', group: 'Software we use & recommend' },
+  { name: 'financeName', label: 'Recommended personal finance tool', type: 'text', group: 'Software we use & recommend' },
+  { name: 'financeUrl', label: 'Personal finance tool website', type: 'url', group: 'Software we use & recommend' },
+
   { name: 'ga4', label: 'Google Analytics 4 ID (G-XXXX)', type: 'text', group: 'Tracking & search' },
   { name: 'metaPixel', label: 'Meta Pixel ID', type: 'text', group: 'Tracking & search' },
   { name: 'gscVerification', label: 'Google Search Console verification code', type: 'text', group: 'Tracking & search' },
@@ -99,6 +105,15 @@ export const homeFields: Field[] = [
   ] },
   { name: 'proofPoints', label: 'Countries we serve (shown in the hero)', type: 'list', group: 'Hero' },
 
+  { name: 'searchTitle', label: 'Search box title', type: 'text', group: 'Search', help: emph },
+  { name: 'howTitle', label: 'Title', type: 'text', group: 'How it works', help: 'Steps come from each service page (Services → How it works). ' + emph },
+  { name: 'howIntro', label: 'Intro', type: 'textarea', group: 'How it works' },
+  { name: 'tamilTitle', label: 'Title', type: 'text', group: 'Tamil-first', help: emph },
+  { name: 'tamilBody', label: 'Text', type: 'textarea', group: 'Tamil-first' },
+  { name: 'tamilLine', label: 'Line in Tamil', type: 'text', group: 'Tamil-first' },
+  { name: 'tamilPlaces', label: 'Places (scroll past as a ticker)', type: 'list', group: 'Tamil-first' },
+  { name: 'toolsTitle', label: 'Title', type: 'text', group: 'Software we use', help: 'Names and links come from Settings → Software we use & recommend. ' + emph },
+  { name: 'toolsIntro', label: 'Intro', type: 'textarea', group: 'Software we use' },
   { name: 'statementText', label: 'Big statement (words light up as visitors scroll)', type: 'textarea', group: 'Statement', help: emph },
   { name: 'bigMarqueeRows', label: 'Giant sliding words — one row per line, words separated by commas', type: 'list', group: 'Statement' },
 
@@ -156,7 +171,7 @@ export const homeFields: Field[] = [
   { name: 'finalCtaBody', label: 'Text', type: 'textarea', group: 'Closing call to action' },
 
   { name: 'sectionOrder', label: 'Section order (remove a line to hide it)', type: 'list', group: 'Layout',
-    help: 'Available: logos, statement, pillars, method, services, milestones, engine, bigmarquee, difference, results, msme, founder, consult, faq, journal, finalcta' },
+    help: 'Available: search, logos, statement, pillars, howitworks, method, tamil, services, milestones, engine, bigmarquee, difference, tools, results, msme, founder, consult, faq, journal, finalcta' },
 
   { name: 'seoTitle', label: 'SEO title', type: 'text', group: 'SEO' },
   { name: 'seoDescription', label: 'Meta description', type: 'textarea', group: 'SEO' },
@@ -175,6 +190,10 @@ export const collections: CollectionDef[] = [
       { name: 'priceNote', label: 'Price note', type: 'text', help: 'e.g. "From ₹49,000" or "By application"' },
       { name: 'features', label: 'What is included', type: 'list' },
       { name: 'outcomes', label: 'Outcomes', type: 'list' },
+      { name: 'steps', label: 'How it works (steps)', type: 'repeater', fields: [
+        { name: 'title', label: 'Step', type: 'text' },
+        { name: 'text', label: 'Description', type: 'textarea' },
+      ] },
       { name: 'body', label: 'Page content', type: 'markdown' },
       { name: 'order', label: 'Order', type: 'number' },
       ...seo,

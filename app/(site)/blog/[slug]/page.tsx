@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import { redirect } from 'next/navigation';
+import { bestRoute } from '@/lib/search';
 import CtaBand from '@/components/CtaBand';
 import { breadcrumbLd } from '@/components/PageHero';
 import { getDoc } from '@/lib/store';
@@ -16,14 +17,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: P) {
   const { slug } = await params;
   const d = await getDoc('posts', slug, { publicOnly: true }).catch(() => null);
-  if (!d) return {};
+  if (!d) return { robots: { index: false } };
   return pageMeta({ title: d.data.seoTitle || `${d.data.title} | Geniemagnet`, description: d.data.seoDescription || d.data.excerpt, path: `/blog/${slug}`, image: d.data.cover || undefined, type: 'article' });
 }
 
 export default async function Post({ params }: P) {
   const { slug } = await params;
   const d = await getDoc<any>('posts', slug, { publicOnly: true }).catch(() => null);
-  if (!d) notFound();
+  if (!d) redirect(await bestRoute(slug));
   const p = d.data;
   const date = postDate(d);
   const html = md(p.body);

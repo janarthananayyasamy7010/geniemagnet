@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const items = Array.isArray(body) ? body : [body];
     const out = [];
-    for (const it of items) out.push(await saveDoc(it));
+    for (const it of items) out.push(await saveDoc({ ...it, data: { ...(it.data || {}), userEdited: true } }));
     revalidatePath('/', 'layout');
     return NextResponse.json(Array.isArray(body) ? out : out[0]);
   } catch (e: any) {

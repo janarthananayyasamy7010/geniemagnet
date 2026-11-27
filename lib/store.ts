@@ -2,7 +2,7 @@ import 'server-only';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import { seedDocs } from '@/content/seed';
+import { seedDocs, SEED_VERSION } from '@/content/seed';
 
 export type Status = 'draft' | 'published' | 'scheduled';
 export type Doc<T = any> = {
@@ -36,8 +36,21 @@ async function loadLocal(): Promise<Doc[]> {
   if (mem) return mem;
   try {
     mem = JSON.parse(await fs.readFile(DB_FILE, 'utf8')) as Doc[];
+    const marker = mem.find((d) => d.collection === 'system' && d.slug === 'seeded');
+    const from = marker?.data?.version || 1;
+    if (from < SEED_VERSION) {
+      for (const s of upgrades(from)) {
+        const ex = mem.find((d) => d.collection === s.collection && d.slug === s.slug);
+        if (!ex) mem.push({ id: uid(), created_at: now(), updated_at: now(), ...s } as Doc);
+        else if (!ex.data?.userEdited) ex.data = s.data;
+      }
+      if (marker) marker.data = { ...marker.data, version: SEED_VERSION };
+      else mem.push({ id: uid(), collection: 'system', slug: 'seeded', data: { version: SEED_VERSION }, status: 'published', scheduled_at: null, created_at: now(), updated_at: now() });
+      await saveLocal();
+    }
   } catch {
     mem = seedDocs().map((d) => ({ id: uid(), created_at: now(), updated_at: now(), scheduled_at: null, status: 'published' as Status, ...d }));
+    mem.push({ id: uid(), collection: 'system', slug: 'seeded', data: { version: SEED_VERSION }, status: 'published', scheduled_at: null, created_at: now(), updated_at: now() });
     await saveLocal();
   }
   return mem;
@@ -51,17 +64,32 @@ async function saveLocal() {
   }
 }
 
+/** Starter content added or rewritten after a given seed version (never overwrites what you edited in the dashboard). */
+function upgrades(from: number) {
+  return seedDocs().filter((d) => (d.rev || 1) > from).map(({ rev, ...d }) => ({ status: 'published' as Status, scheduled_at: null, ...d }));
+}
+
 /* ───────── seeding for Supabase ───────── */
 let seededCheck: Promise<void> | null = null;
 async function ensureSeeded() {
   if (!usingSupabase) return;
   if (!seededCheck) {
     seededCheck = (async () => {
-      const { data, error } = await sb().from('documents').select('id').eq('collection', 'system').eq('slug', 'seeded').maybeSingle();
+      const { data, error } = await sb().from('documents').select('id,data').eq('collection', 'system').eq('slug', 'seeded').maybeSingle();
       if (error) throw new Error('Supabase: ' + error.message + ' — did you run supabase/schema.sql?');
-      if (data) return;
-      const rows = seedDocs().map((d) => ({ status: 'published', scheduled_at: null, ...d }));
-      rows.push({ collection: 'system', slug: 'seeded', data: { at: now() }, status: 'published', scheduled_at: null } as any);
+      if (data) {
+        const from = (data as any).data?.version || 1;
+        if (from >= SEED_VERSION) return;
+        for (const s of upgrades(from)) {
+          const { data: ex } = await sb().from('documents').select('id,data').eq('collection', s.collection).eq('slug', s.slug).maybeSingle();
+          if (!ex) await sb().from('documents').insert(s);
+          else if (!(ex as any).data?.userEdited) await sb().from('documents').update({ data: s.data, updated_at: now() }).eq('id', (ex as any).id);
+        }
+        await sb().from('documents').update({ data: { ...(data as any).data, version: SEED_VERSION } }).eq('id', (data as any).id);
+        return;
+      }
+      const rows: any[] = seedDocs().map(({ rev, ...d }) => ({ status: 'published', scheduled_at: null, ...d }));
+      rows.push({ collection: 'system', slug: 'seeded', data: { at: now(), version: SEED_VERSION }, status: 'published', scheduled_at: null });
       for (let i = 0; i < rows.length; i += 200) {
         const { error: e } = await sb().from('documents').upsert(rows.slice(i, i + 200), { onConflict: 'collection,slug' });
         if (e) throw new Error('Seeding failed: ' + e.message);

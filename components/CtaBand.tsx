@@ -2,7 +2,7 @@ import Link from 'next/link';
 import GenieMark from './GenieMark';
 import Rich from './Rich';
 
-export default function CtaBand({ title = 'Ready to build a business that *runs without you?*', text = 'Start with the AI Audit Session — a senior consultant, a review of your business and a written action plan.' }: { title?: string; text?: string }) {
+export default function CtaBand({ title = 'Ready to build a business that *runs without you?*', text = 'Start with the AI Audit Session — a senior consultant, a review of your business and a written action plan.', href = '/consultation', cta = 'Book your AI audit' }: { title?: string; text?: string; href?: string; cta?: string }) {
   return (
     <section className="night on-dark relative overflow-hidden">
       <div className="absolute inset-0 night-glow" />
@@ -14,7 +14,7 @@ export default function CtaBand({ title = 'Ready to build a business that *runs 
             <h2 className="h2 max-w-[18ch]" data-reveal><Rich text={title} /></h2>
             <p className="mt-5 text-white/70 max-w-[40em] text-lg">{text}</p>
           </div>
-          <Link href="/consultation" data-magnetic className="btn btn-gold">Book your AI audit</Link>
+          <Link href={href} data-magnetic className="btn btn-gold">{cta}</Link>
         </div>
       </div>
     </section>

@@ -13,7 +13,9 @@ import SplitTitle from '@/components/SplitTitle';
 import WordsReveal from '@/components/WordsReveal';
 import BigMarquee from '@/components/BigMarquee';
 import MethodScroll from '@/components/MethodScroll';
-import { getHome, getSettings, getPosts, safeList, md, pageMeta, JsonLd, postDate } from '@/lib/site';
+import HowItWorks from '@/components/HowItWorks';
+import SiteSearch from '@/components/SiteSearch';
+import { getHome, getSettings, getPosts, safeList, md, pageMeta, JsonLd, postDate, fillDeep } from '@/lib/site';
 
 export const revalidate = 60;
 
@@ -41,9 +43,22 @@ export default async function Home() {
   const [h, s, services, reels, cases, testimonials, faqs, posts, logos] = await Promise.all([
     getHome(), getSettings(), safeList<any>('services'), safeList<any>('reels'), safeList<any>('cases'), safeList<any>('testimonials'), safeList<any>('faqs'), getPosts(), safeList<any>('logos'),
   ]);
+  const svc = (slug: string) => fillDeep(services.find((x) => x.slug === slug)?.data, s);
+  const core = [
+    { key: 'ai', slug: 'ai-consulting', label: 'AI consulting', href: '/services/ai-consulting', cta: 'Book the AI audit' },
+    { key: 'brand', slug: 'authority-marketing-personal-branding', label: 'Authority marketing', href: '/personal-branding-application', cta: 'Apply for the programme' },
+    { key: 'ads', slug: 'meta-ads-creative-production', label: 'Video ads', href: '/services/meta-ads-creative-production', cta: 'See how we run ads' },
+  ].map((c) => ({ ...c, d: svc(c.slug) })).filter((c) => c.d?.steps?.length).map((c) => ({ key: c.key, label: c.label, title: c.d.title, summary: c.d.summary, href: c.href, cta: c.cta, steps: c.d.steps }));
   const homeFaqs = faqs.filter((f) => f.data.page !== 'consultation').map((f) => f.data);
   const milestones = (h.milestones || []).filter((m) => m.value);
   let order = h.sectionOrder.map((k) => k.trim());
+  const v3 = ['search', 'howitworks', 'tamil', 'tools'];
+  if (!v3.some((k) => order.includes(k))) {
+    order = [...order];
+    order.unshift('search');
+    const at = (k: string, after: string) => { const i = order.indexOf(after); order.splice(i < 0 ? order.length : i + 1, 0, k); };
+    at('howitworks', 'pillars'); at('tamil', 'method'); at('tools', 'difference');
+  }
   if (!order.includes('statement') && !order.includes('bigmarquee')) {
     order = [...order];
     order.splice(Math.max(0, order.indexOf('pillars')), 0, 'statement');
@@ -86,6 +101,85 @@ export default async function Home() {
         </div>
       </section>
     ),
+
+    search: (
+      <section key="search" className="relative z-20 -mt-px bg-mist py-12 lg:py-16">
+        <div className="wrap grid gap-6 lg:grid-cols-[0.8fr_1.2fr] items-center">
+          <h2 data-reveal className="h2 !text-[clamp(1.6rem,3vw,2.4rem)]"><Rich text={h.searchTitle} /></h2>
+          <div data-reveal><SiteSearch /></div>
+        </div>
+      </section>
+    ),
+
+    howitworks: core.length ? (
+      <section key="howitworks" className="section bg-mist">
+        <div className="wrap">
+          <Head title={h.howTitle} intro={h.howIntro} center />
+          <HowItWorks items={core} />
+        </div>
+      </section>
+    ) : null,
+
+    tamil: (
+      <section key="tamil" className="relative overflow-hidden section" style={{ background: 'linear-gradient(135deg, color-mix(in oklab, var(--gold) 14%, white), white 55%, var(--mist))' }}>
+        <div className="wrap grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
+          <div>
+            <p data-reveal className="font-[family-name:var(--italic)] italic text-2xl lg:text-3xl text-gold" lang="ta">{h.tamilLine}</p>
+            <h2 data-reveal className="h2 mt-4"><Rich text={h.tamilTitle} /></h2>
+            <p data-reveal className="lede mt-6">{h.tamilBody}</p>
+            <div data-reveal className="mt-8 flex flex-wrap gap-3">
+              <Link href="/personal-branding-in-tamil" data-magnetic className="btn btn-ink" lang="ta">தமிழில் படிக்க</Link>
+              <Link href="/tamil-personal-branding-worldwide" className="btn btn-line">Tamil professionals abroad</Link>
+            </div>
+          </div>
+          <div data-reveal="scale" className="relative aspect-square max-w-[460px] w-full mx-auto">
+            <div className="absolute inset-0 rounded-full border border-[color:var(--gold)]/40" />
+            <div className="absolute inset-[12%] rounded-full border border-dashed border-blue/30 orbit" />
+            <div className="absolute inset-[26%] rounded-full night grid place-items-center shadow-[0_30px_80px_-30px_var(--blue)]">
+              <span className="display text-[clamp(3rem,7vw,5.5rem)] text-white" lang="ta">த</span>
+            </div>
+            {(h.tamilPlaces || []).slice(0, 8).map((p, i, arr) => {
+              const a = (i / arr.length) * Math.PI * 2 - Math.PI / 2;
+              return <span key={p} className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-white border border-line px-3 py-1.5 text-[12px] font-bold shadow-sm floaty" style={{ left: `${50 + Math.cos(a) * 44}%`, top: `${50 + Math.sin(a) * 44}%`, animationDelay: `${i * 0.4}s` }}>{p}</span>;
+            })}
+          </div>
+        </div>
+        <div className="mt-16 border-y border-[color:var(--gold)]/30 py-4 overflow-hidden" aria-hidden>
+          <div className="marquee">
+            {[0, 1].flatMap((k) => (h.tamilPlaces || []).map((p) => <span key={k + p} className="font-serif text-xl px-8 whitespace-nowrap flex items-center gap-16">{p}<span className="size-1.5 rounded-full bg-gold" /></span>))}
+          </div>
+        </div>
+      </section>
+    ),
+
+    tools: s.platformName || s.financeName ? (
+      <section key="tools" className="section">
+        <div className="wrap">
+          <Head title={h.toolsTitle} intro={h.toolsIntro} />
+          <div className="grid gap-5 md:grid-cols-2" data-stagger="scale">
+            {s.platformName && (
+              <a href={s.platformUrl || '#'} target="_blank" rel="noopener" data-tilt className="relative rounded-[28px] night on-dark p-8 lg:p-10 overflow-hidden">
+                <div className="absolute inset-0 night-glow" />
+                <div className="relative">
+                  <span className="text-[11px] font-extrabold uppercase tracking-[.14em] text-[color:var(--gold)]">What we build on</span>
+                  <p className="display text-4xl mt-4">{s.platformName}</p>
+                  <p className="mt-4 text-white/70 text-lg">Our own platform for LMS, CRM, WhatsApp and workflow automation — courses, leads, follow-ups and reports in one login.</p>
+                  <ul className="mt-6 flex flex-wrap gap-2 text-[13px]">{['LMS', 'CRM', 'WhatsApp automation', 'AI assistants', 'Dashboards'].map((t) => <li key={t} className="rounded-full border border-white/20 px-3 py-1">{t}</li>)}</ul>
+                </div>
+              </a>
+            )}
+            {s.financeName && (
+              <a href={s.financeUrl || '#'} target="_blank" rel="noopener" data-tilt className="relative rounded-[28px] bg-white border border-line p-8 lg:p-10 overflow-hidden">
+                <span className="text-[11px] font-extrabold uppercase tracking-[.14em] text-gold">We recommend</span>
+                <p className="display text-4xl mt-4">{s.financeName}</p>
+                <p className="mt-4 text-muted text-lg">For founders who want the same clarity on their personal finances that we bring to their business.</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-blue">Visit {s.financeName} <Icon name="arrow" className="size-4" /></span>
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+    ) : null,
 
     method: <MethodScroll key="method" title={<Rich text={h.methodTitle} />} intro={h.methodIntro} steps={h.methodSteps} />,
 

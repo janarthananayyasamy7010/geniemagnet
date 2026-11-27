@@ -106,15 +106,34 @@ Built in: automatic sitemap, robots.txt, RSS feed, canonical URLs, Open Graph im
 
 ---
 
-## 6. Payment gateway approval
-Razorpay, Stripe and PayPal reviewers look for these pages — all are live and linked in the footer:
-About, Contact (with full address), Pricing, Terms & Conditions, Privacy Policy, Refund Policy (no refunds; duplicate/failed charges corrected), Cancellation Policy (no cancellations; one reschedule), Shipping & Delivery Policy (digital services).
+## 6. Razorpay approval checklist
+In Razorpay → Account & Settings → Website details, use these URLs:
 
-The policies follow your no-refund, no-cancellation rule. Have a lawyer review them before relying on them.
+| Razorpay asks for | URL |
+|---|---|
+| Terms & Conditions | https://geniemagnet.com/terms-and-conditions |
+| Privacy Policy | https://geniemagnet.com/privacy-policy |
+| Cancellation & Refund Policy | https://geniemagnet.com/cancellation-and-refund-policy |
+| Shipping & Delivery Policy | https://geniemagnet.com/shipping-and-delivery-policy |
+| Contact Us | https://geniemagnet.com/contact |
+| Pricing | https://geniemagnet.com/pricing |
+| About | https://geniemagnet.com/about |
 
----
+Before the review:
+1. Dashboard → Brand, contact & payments → **Legal business name** must match the name on your Razorpay/GST account exactly. It appears on every policy page.
+2. Phone, email and address are filled in (they appear on Contact and every policy).
+3. The website is live on https with no test or "coming soon" content.
 
-## 7. For developers
+The policies follow your rules (no refunds, no cancellations) and include what reviewers check for: INR pricing, refund timelines for failed or duplicate payments (5–7 working days), delivery timelines, a grievance officer, governing law and contact details. Have a lawyer review them before relying on them.
+
+## 7. Search, Tamil SEO and lead qualification
+- **No dead ends:** any unknown URL is sent to the closest real page (e.g. `/personal-branding` → personal branding) or to search results.
+- **Site search** on the homepage and at `/search`.
+- **Ranking pages** for personal branding (India, Tamil Nadu, Chennai, Coimbatore, Madurai, Tamil professionals worldwide, a Tamil-language page), authority marketing, and Facebook ads in Tamil Nadu, Chennai and Coimbatore. Edit them under Dashboard → Pages & policies.
+- **Personal branding applications** at `/personal-branding-application` ask about experience, shoot availability, camera comfort, 6-month commitment and investment range. Each lead gets a fit score (out of 9); 7+ is marked **Qualified** in Dashboard → Leads.
+- **Starter content upgrades:** when new starter content ships, live sites receive it automatically — except anything you have edited in the dashboard.
+
+## 8. For developers
 
 ```bash
 npm install

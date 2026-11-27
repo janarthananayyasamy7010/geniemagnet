@@ -1,10 +1,11 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { redirect } from 'next/navigation';
+import { bestRoute } from '@/lib/search';
 import PageHero, { breadcrumbLd } from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
 import { getDoc } from '@/lib/store';
 import { services as seedServices } from '@/content/services';
-import { safeList, md, pageMeta, JsonLd, SITE_URL } from '@/lib/site';
+import { safeList, md, pageMeta, JsonLd, SITE_URL, getSettings, fillDeep } from '@/lib/site';
 
 export const revalidate = 60;
 type P = { params: Promise<{ slug: string }> };
@@ -25,25 +26,43 @@ async function load(slug: string) {
 export async function generateMetadata({ params }: P) {
   const { slug } = await params;
   const d = await load(slug);
-  if (!d) return {};
+  if (!d) return { robots: { index: false } };
   return pageMeta({ title: d.data.seoTitle || `${d.data.title} | Geniemagnet`, description: d.data.seoDescription || d.data.summary, path: `/services/${slug}` });
 }
 
 export default async function Service({ params }: P) {
   const { slug } = await params;
   const d = await load(slug);
-  if (!d) notFound();
-  const s = d.data;
+  if (!d) redirect(await bestRoute(slug));
+  const s = fillDeep(d.data, await getSettings());
+  const isBranding = slug === 'authority-marketing-personal-branding';
   const others = (await safeList<any>('services')).filter((x) => x.slug !== slug).slice(0, 3);
   const crumbs = [{ href: '/', label: 'Home' }, { href: '/services', label: 'Services' }, { href: `/services/${slug}`, label: s.title }];
   return (
     <>
       <PageHero title={s.title} intro={s.summary} crumbs={crumbs}>
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <Link href="/consultation" className="btn btn-gold">{s.tier === 'Essentials' ? 'Get a quote' : 'Apply for the AI Audit Session'}</Link>
+          <Link href={isBranding ? '/personal-branding-application' : s.tier === 'Essentials' ? '/contact' : '/consultation'} data-magnetic className="btn btn-gold">{isBranding ? 'Apply for the programme' : s.tier === 'Essentials' ? 'Get a quote' : 'Book the AI Audit Session'}</Link>
           <span className="text-sm text-muted">{s.priceNote}</span>
         </div>
       </PageHero>
+      {s.steps?.length > 0 && (
+        <section className="night on-dark relative overflow-hidden">
+          <div className="absolute inset-0 grid-lines" />
+          <div className="relative wrap section">
+            <h2 data-reveal className="h2 max-w-[16ch]">How it <em>works</em></h2>
+            <ol className="mt-14 relative grid gap-5 md:grid-cols-2 lg:grid-cols-5" data-stagger>
+              {s.steps.map((st: any, i: number) => (
+                <li key={st.title} className="relative rounded-3xl border border-white/12 bg-white/[.04] p-6 backdrop-blur">
+                  <span className="grid size-11 place-items-center rounded-full font-extrabold text-night" style={{ background: 'linear-gradient(135deg, color-mix(in oklab, var(--gold) 70%, white), var(--gold))' }}>{i + 1}</span>
+                  <h3 className="h3 mt-5">{st.title}</h3>
+                  <p className="mt-2 text-[15px] text-white/65 leading-relaxed">{st.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
       <div className="wrap py-16 lg:py-24 grid gap-14 lg:grid-cols-[1.4fr_0.8fr]">
         <article data-reveal className="prose max-w-[68ch]" dangerouslySetInnerHTML={{ __html: md(s.body) }} />
         <aside data-reveal="right" className="lg:sticky lg:top-28 self-start grid gap-6">
@@ -69,7 +88,7 @@ export default async function Service({ params }: P) {
           </ul>
         </section>
       )}
-      <CtaBand />
+      {isBranding ? <CtaBand title="Ready to become the *name your market trusts?*" text="The programme is by application only. Tell us about yourself — if it is a fit, we will invite you to a call." href="/personal-branding-application" cta="Apply now" /> : <CtaBand />}
       <JsonLd data={breadcrumbLd(SITE_URL, crumbs)} />
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: s.title, description: s.summary, serviceType: s.title, provider: { '@id': SITE_URL + '/#org' }, areaServed: 'Worldwide', url: `${SITE_URL}/services/${slug}` }} />
     </>

@@ -358,3 +358,131 @@ Your LMS should not live in isolation. Connect it to your CRM, your [personal br
 See our [LMS for coaches](/services/lms-for-coaches) service or [book a session](/consultation) to plan your learning business.`,
   },
 ];
+
+export const postsV2 = [
+  {
+    slug: 'personal-branding-in-tamil',
+    seoTitle: 'Personal Branding in Tamil: Why Tamil-First Content Wins',
+    seoDescription: 'Personal branding in Tamil helps doctors, coaches and founders earn more trust, watch time and enquiries. How to plan, shoot and publish Tamil-first content.',
+    title: 'Personal Branding in Tamil: Why Tamil-First Content Wins Trust Faster',
+    keyword: 'personal branding in Tamil',
+    excerpt: 'Your audience thinks in Tamil. Here is how Tamil-first content builds trust faster — and how to plan, shoot and publish it without taking over your week.',
+    tags: ['Personal branding', 'Tamil'],
+    date: '2026-11-28',
+    body: `Personal branding in Tamil is one of the fastest ways for a doctor, coach, consultant or founder in Tamil Nadu to become the trusted name in their field. Your patients, clients and customers think in Tamil. When you speak to them in Tamil, they listen longer, share more and trust you sooner.
+
+At Geniemagnet we script, shoot and edit personal brand content in Tamil, English and the natural mix most of us actually speak. This guide explains why it works and how to do it well.
+
+## Why Tamil-first content works
+
+### People trust the language they think in
+A specialist explaining a condition in clear Tamil feels like a family doctor. The same explanation in formal English can feel distant. Language is not just translation; it is tone, warmth and familiarity.
+
+### Less competition, more attention
+English-language expert content is crowded. High-quality Tamil content from genuine experts is still rare, so the same effort earns more reach.
+
+### It travels with the diaspora
+Tamil audiences in Singapore, Malaysia, Dubai, London, Toronto and Sydney actively look for creators who speak to them. A Tamil-first brand from Chennai or Coimbatore can win clients on four continents. Read more about [personal branding for Tamil professionals worldwide](/tamil-personal-branding-worldwide).
+
+## Tamil, English or both?
+Choose by audience, not habit:
+
+- **Tamil** for patients, families, local customers and community-led businesses.
+- **English** for corporate clients, investors and national audiences.
+- **Both** for most professionals — Tamil reels for reach and trust, English posts on LinkedIn for authority.
+
+Subtitles in the other language double the audience of every video.
+
+## A simple monthly system
+Consistency beats intensity. Our clients follow one rhythm:
+
+1. **Plan** five or six topics around the questions customers ask most.
+2. **Shoot** around 15 reels in a single shoot day with a professional crew.
+3. **Edit** with Tamil and English subtitles, clean audio and a strong first two seconds.
+4. **Publish** three or four times a week across Instagram, YouTube and Facebook.
+5. **Promote** the best performers with a small ad budget to the districts you serve.
+6. **Review** monthly: watch time, saves, shares and, most importantly, enquiries.
+
+This is exactly how our [authority marketing and personal branding programme](/services/authority-marketing-personal-branding) runs.
+
+## Mistakes to avoid
+- **Translating English scripts word for word.** Write in Tamil from the start.
+- **Over-formal language.** Speak the way you speak to a client in your office.
+- **Chasing trends that don't fit your position.** A cardiologist dancing to a trending song rarely builds authority.
+- **Stopping after a month.** Authority compounds; the first 60 days are the hardest.
+
+## Is it right for you?
+Personal branding works best for people who already have a proven practice or business, can give one day a month to the camera, and are ready to commit for six months. If that is you, [apply for the programme](/personal-branding-application).
+
+## Frequently asked questions
+
+### Can I do personal branding in Tamil if I am not fluent on camera?
+Yes. Our scripts are written for how you speak, and direction on shoot day helps you sound natural within the first few takes.
+
+### Will Tamil content limit my reach?
+No. With subtitles, Tamil reels reach English speakers too — and they win the Tamil audience that English-only creators miss.
+
+### How long before I see enquiries?
+Most professionals see more inbound conversations within the first three months, and a recognised brand by month six.`,
+  },
+  {
+    slug: 'facebook-ads-in-tamil-nadu',
+    seoTitle: 'Facebook Ads in Tamil Nadu: A Practical Guide for Brands',
+    seoDescription: 'How to run Facebook ads in Tamil Nadu that work: Tamil video creatives, district targeting, WhatsApp lead follow-up and weekly creative refresh.',
+    title: 'Facebook Ads in Tamil Nadu: A Practical Guide for Local Brands',
+    keyword: 'Facebook ads in Tamil Nadu',
+    excerpt: 'Tamil creatives, district targeting and instant WhatsApp follow-up — the playbook we use to run Facebook ads in Tamil Nadu that keep getting cheaper.',
+    tags: ['Meta ads', 'Tamil Nadu'],
+    date: '2026-11-27',
+    body: `Facebook ads in Tamil Nadu work best when they look, sound and feel local. Businesses that run generic stock-image ads in English often pay more for every lead than those running short Tamil videos of real people in real places.
+
+This is the playbook our team in Erode uses for retail, healthcare, education, real estate and D2C brands across the state.
+
+## 1. Start with a clear offer
+No targeting setting can save a weak offer. Before spending a rupee, answer: what exactly are we offering, to whom, and why now? A free consultation, a festival offer or a limited showroom event all give people a reason to act.
+
+## 2. Make Tamil video your default creative
+Short vertical videos in Tamil consistently earn more attention than static posters. What works:
+
+- The owner or a staff member speaking to camera
+- Products shown in use, not on a white background
+- Customer reactions and testimonials
+- Captions in Tamil and English, because most people watch without sound
+
+Our [video ads service](/services/meta-ads-creative-production) shoots these on location every week.
+
+## 3. Target by district, not just by state
+Tamil Nadu is not one market. Chennai buyers behave differently from Madurai or Tiruppur buyers. Run separate ad sets for the districts that matter, compare cost per lead, and move budget to what works.
+
+## 4. Answer every lead within minutes
+A lead that waits an hour is often lost. Connect your lead forms and click-to-WhatsApp ads to an automatic reply that greets the customer, answers basic questions and books a call. We set this up with [CRM and WhatsApp automation](/services/crm-whatsapp-automation).
+
+## 5. Refresh creatives every week
+Ads fatigue. When the same three videos run for six weeks, costs rise. We follow a simple loop: shoot, post organically, launch the winners as ads, learn from the numbers, and reshoot more of what worked.
+
+## 6. Measure what matters
+Clicks and likes are not the goal. Track:
+
+- Cost per lead
+- Lead-to-customer conversion
+- Revenue per campaign
+- Repeat customers
+
+## Common mistakes
+- Boosting posts instead of running proper campaigns
+- One creative for the whole state
+- No tracking pixel or conversion setup
+- Slow or no follow-up on leads
+
+## Frequently asked questions
+
+### How much should a Tamil Nadu business spend on Facebook ads?
+Start with a budget you can sustain for at least two months, so there is enough data to learn from. Increase it only once cost per lead is stable.
+
+### Should ads be in Tamil or English?
+For most local businesses, Tamil — with English subtitles. For B2B or premium national brands, test both.
+
+### Do you run ads outside Tamil Nadu?
+Yes. We run campaigns across India and for Tamil audiences abroad. See our [Facebook ads agency in Tamil Nadu](/facebook-ads-agency-tamil-nadu) page for details.`,
+  },
+];
