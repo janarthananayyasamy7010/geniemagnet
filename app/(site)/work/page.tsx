@@ -13,7 +13,7 @@ export default async function Work() {
   const empty = !cases.length && !testimonials.length;
   return (
     <>
-      <PageHero title="Work that moved the numbers." intro="Selected engagements, creatives and words from the founders we work with." />
+      <PageHero kicker="Our work" title="Work that *moved the numbers.*" intro="Selected engagements, creatives and words from the founders we work with." />
       {cases.length > 0 && (
         <section className="wrap section grid gap-8">
           {cases.map((c) => (

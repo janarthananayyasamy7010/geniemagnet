@@ -40,6 +40,8 @@ export const defaultSettings = {
   razorpayLink: '',
   stripeLink: '',
   calendarLink: '',
+  googleRating: '5.0',
+  googleReviewsUrl: '',
   consultCredit: 'The full fee is credited to your first engagement if you work with us within 30 days.',
 
   ga4: '',
@@ -50,10 +52,12 @@ export const defaultSettings = {
 export type Settings = typeof defaultSettings;
 
 export const defaultHome = {
-  heroTitle: 'A business that runs without you is the most valuable thing you will ever build.',
+  layoutVersion: 2,
+  heroKicker: 'AI consulting & growth for founder-led brands',
+  heroTitle: 'Build a business that *runs without you.*',
   heroSubtitle:
-    'Geniemagnet is an AI consulting firm for coaches, consultants and founder-led brands. We audit how your company works, rebuild it with AI and automation, and keep it full of demand with creative-led advertising.',
-  heroPrimaryCta: 'Apply for an AI audit',
+    'We audit how your company works, rebuild it with AI and automation, and keep it full of demand with video-led Meta ads. For coaches, consultants, CEOs and established brands in India and worldwide.',
+  heroPrimaryCta: 'Book your AI audit',
   heroPrimaryHref: '/consultation',
   heroSecondaryCta: 'See what we build',
   heroSecondaryHref: '/services',
@@ -65,54 +69,83 @@ export const defaultHome = {
     'Every number on one dashboard',
     'Content shot in-house',
   ],
-  proofPoints: [
-    'Building brands from Erode since 2018',
-    'In-house video and creative team',
-    'Clients across India and abroad',
-    '5.0 on Google',
+  stats: [
+    { value: '2018', label: 'Building brands since' },
+    { value: '5.0★', label: 'Rated on Google' },
+    { value: '6', label: 'AI & growth services' },
+    { value: '24/7', label: 'AI systems at work for clients' },
+  ],
+  proofPoints: ['India', 'UAE', 'United Kingdom', 'United States', 'Australia'],
+
+  logosTitle: 'Trusted by founders and brands',
+
+  pillarsTitle: 'We *specialise* in',
+  pillars: [
+    { icon: 'brain', title: 'AI consulting & automation', text: 'We audit your business and install AI assistants, CRM and workflows so the company runs on systems — not on you.', href: '/services/ai-consulting' },
+    { icon: 'crown', title: 'Authority & personal branding', text: 'For coaches, consultants, CEOs and founders who want to be the obvious name in their category.', href: '/services/authority-marketing-personal-branding' },
+    { icon: 'play', title: 'Video-led Meta ads', text: 'Our in-house crew shoots the creatives that power your Facebook and Instagram campaigns — and keeps shooting what works.', href: '/services/meta-ads-creative-production' },
   ],
 
-  thesisTitle: 'Most companies are capped at the owner’s calendar.',
-  thesisBody:
-    'Every lead, every approval and every follow-up still runs through one person. Marketing happens in bursts. Software is bought, half-used and forgotten.\n\nWe fix that in the right order. First we study the business the way an auditor would. Then we design the systems — CRM, WhatsApp, learning platforms, AI agents — that take repeat work off your desk. Then we put demand on top of it, because a well-built machine deserves fuel.',
-
-  methodTitle: 'How an engagement runs',
-  methodIntro: 'Five stages. You always know which one we are in and what it is costing.',
+  methodTitle: 'The *5A Genie Method*',
+  methodIntro: 'Every engagement follows the same five stages. You always know where we are and what comes next.',
   methodSteps: [
-    { title: 'Audit', text: 'Two weeks inside your business: sales, delivery, team, tools and numbers. You get a written diagnosis and a priced roadmap.' },
-    { title: 'Architect', text: 'We map the target operating system — which work goes to AI, which to software, which stays with people.' },
+    { title: 'Audit', text: 'We study your sales, delivery, team, tools and numbers, then hand you a written diagnosis and a priced roadmap.' },
+    { title: 'Architect', text: 'We design the target operating system — what goes to AI, what goes to software, what stays with people.' },
     { title: 'Automate', text: 'CRM, WhatsApp flows, AI assistants, LMS and dashboards are built, connected and handed over with SOPs.' },
     { title: 'Amplify', text: 'Our creative team shoots, edits and launches Meta campaigns that feed the new system with qualified demand.' },
-    { title: 'Advise', text: 'Monthly reviews with the founder. We tune the machine, retire what is not working and plan the next quarter.' },
+    { title: 'Advise', text: 'Monthly founder reviews. We tune the machine, retire what is not working and plan the next quarter.' },
   ],
 
-  servicesTitle: 'What we build',
+  servicesTitle: 'Everything you need to *scale*',
   servicesIntro: 'High-ticket AI consulting at the top. Proven growth services in the middle. Essential tools for MSMEs at the base — because every large company was once a small one.',
 
-  engineTitle: 'The creative engine behind our Meta ads',
-  engineBody:
-    'Most agencies run ads on stock images. We run them on content we shoot ourselves — founders on camera, products in use, real customers. Every week the data tells us which hook worked, and we go back out and shoot more of it. That loop is why our clients see reach compound instead of fade.',
-  engineSteps: ['Shoot', 'Post', 'Launch', 'Learn', 'Reshoot'],
+  milestonesTitle: 'Milestones we have *delivered*',
+  milestones: [] as { value: string; label: string }[],
 
-  reelsTitle: 'Straight from our camera',
+  engineTitle: 'Content that *sells*, shot by our own crew',
+  engineBody:
+    'Most agencies run ads on stock images. We run them on content we shoot — founders on camera, products in use, real customers. Every week the data shows which hook worked, and we go back out and shoot more of it.',
+  engineSteps: ['Shoot', 'Post', 'Launch', 'Learn', 'Reshoot'],
+  reelsTitle: 'Straight from our *camera*',
   reelsIntro: 'The latest reels from @genie_magnet — the same creative that powers our clients’ campaigns.',
 
-  msmeTitle: 'Our mission starts with MSMEs',
-  msmeBody:
-    'Websites, WhatsApp automation and CRM setups for small businesses are priced to be accessible. They are how we keep our promise to empower MSMEs — and how many of our largest clients first met us.',
+  differenceTitle: 'The Geniemagnet *difference*',
+  differences: [
+    { icon: 'eye', title: 'Audit before action', text: 'We diagnose before we prescribe. No tool is installed until we know it will pay back.' },
+    { icon: 'user', title: 'Founder-led', text: 'Every engagement is shaped by our founder’s A.T.T.R.A.C.T. and MOMM frameworks.' },
+    { icon: 'camera', title: 'In-house creative team', text: 'Scripts, shoots and edits happen under one roof, so creative never runs dry.' },
+    { icon: 'bolt', title: 'AI-first systems', text: 'Assistants, automations and dashboards that keep working when you log off.' },
+    { icon: 'target', title: 'Measured on results', text: 'Leads, conversion, revenue and hours saved — reported in plain numbers.' },
+    { icon: 'globe', title: 'India and worldwide', text: 'From Erode to Dubai, London and New York, delivered online across time zones.' },
+  ],
 
-  founderTitle: 'Led by Janarthanan A.',
+  testimonialsTitle: 'What our *clients* say',
+
+  founderTitle: 'I’m Janarthanan. I started Geniemagnet to give owners their *freedom* back.',
   founderBody:
-    'Janarthanan founded Geniemagnet in Erode in 2018 to give owner-led businesses the marketing and systems usually reserved for large companies. He coaches business owners, coaches and consultants, and created the **A.T.T.R.A.C.T. Framework** and the **Magnetic Online Marketing Model (MOMM)** that shape every engagement.\n\nHe works by three values — family, freedom and service — and builds businesses that give their owners the same.',
+    'I founded Geniemagnet in Erode in 2018 to give owner-led businesses the marketing and systems usually reserved for large companies. Today I coach business owners, coaches and consultants, and every engagement runs on the **A.T.T.R.A.C.T. Framework** and the **Magnetic Online Marketing Model (MOMM)**.\n\nI work by three values — family, freedom and service — and I build businesses that give their owners the same.',
 
-  consultHeadline: 'Strategy is paid for. That is why it gets used.',
+  consultHeadline: 'Strategy is paid for. That is why it *gets used.*',
   consultBody:
     'We do not run free discovery calls. The AI Audit Session is a working session with a senior consultant: we review your business, show you where AI and automation will pay back first, and leave you with a written action plan — whether or not you hire us.',
 
-  sectionOrder: ['thesis', 'method', 'services', 'engine', 'reels', 'results', 'msme', 'founder', 'consult', 'faq', 'journal'],
+  msmeTitle: 'Our mission starts with *MSMEs*',
+  msmeBody:
+    'Websites, WhatsApp automation and CRM setups for small businesses are priced to be accessible. They are how we keep our promise to empower MSMEs.',
+
+  faqTitle: 'Questions founders *ask us*',
+  journalTitle: 'Insights',
+
+  finalCtaTitle: 'Ready to build a business that *runs without you?*',
+  finalCtaBody: 'Start with the AI Audit Session. One working session, a written action plan, and a clear answer on what to fix first.',
+
+  thesisTitle: 'Most companies are capped at the owner’s calendar.',
+  thesisBody: '',
+
+  sectionOrder: ['logos', 'pillars', 'method', 'services', 'milestones', 'engine', 'difference', 'results', 'founder', 'consult', 'faq', 'journal', 'finalcta'],
 
   seoTitle: 'Geniemagnet — AI Consulting, Automation & Growth for Coaches and Founders',
   seoDescription:
-    'AI consulting agency for coaches, consultants and founder-led brands. Business audits, AI automation, CRM, LMS, WhatsApp automation and creative-led Meta ads. India and international.',
+    'AI consulting agency for coaches, consultants and founder-led brands. Business audits, AI automation, CRM, LMS, WhatsApp automation and video-led Meta ads. India and international.',
 };
 export type Home = typeof defaultHome;

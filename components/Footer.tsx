@@ -7,10 +7,10 @@ export default function Footer({ s, services }: { s: Settings; services: { slug:
     ['Instagram', s.instagram], ['Facebook', s.facebook], ['LinkedIn', s.linkedin], ['YouTube', s.youtube], ['Justdial', s.justdial],
   ].filter(([, u]) => u);
   return (
-    <footer className="bg-ink text-white/75 mt-0">
+    <footer className="night text-white/70 mt-0 relative overflow-hidden">
       <div className="wrap py-20 grid gap-14 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
-          <div className="inline-block bg-white rounded-xl px-3 py-2"><Image src="/logo-sm.png" alt="Geniemagnet" width={140} height={60} className="h-10 w-auto" /></div>
+          <div className="flex items-center gap-2.5"><Image src="/mark.png" alt="" width={48} height={48} className="size-11" /><span className="font-serif text-2xl text-white">Genie<span className="text-[color:var(--gold)]">magnet</span></span></div>
           <p className="mt-6 max-w-sm text-[15px]">{s.tagline}. Founded in {s.city} in {s.foundedYear}, working with clients in India and worldwide.</p>
           <address className="not-italic mt-6 text-[15px] leading-relaxed">
             {s.addressLine}<br />{s.city}, {s.region} {s.postalCode}<br />{s.country}

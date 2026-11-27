@@ -71,6 +71,8 @@ export const settingsFields: Field[] = [
   { name: 'razorpayLink', label: 'Razorpay payment link (India)', type: 'url', group: 'Paid consultation' },
   { name: 'stripeLink', label: 'Stripe / PayPal payment link (international)', type: 'url', group: 'Paid consultation' },
   { name: 'calendarLink', label: 'Booking calendar link (Calendly / Cal.com)', type: 'url', group: 'Paid consultation' },
+  { name: 'googleRating', label: 'Google rating', type: 'text', group: 'Contact' },
+  { name: 'googleReviewsUrl', label: 'Google reviews link', type: 'url', group: 'Contact' },
   { name: 'consultCredit', label: 'Fee credit note', type: 'text', group: 'Paid consultation' },
 
   { name: 'ga4', label: 'Google Analytics 4 ID (G-XXXX)', type: 'text', group: 'Tracking & search' },
@@ -79,47 +81,79 @@ export const settingsFields: Field[] = [
   { name: 'bingVerification', label: 'Bing Webmaster verification code', type: 'text', group: 'Tracking & search' },
 ];
 
+const iconOpts = ['brain', 'crown', 'play', 'chart', 'chat', 'book', 'globe', 'eye', 'user', 'camera', 'bolt', 'target', 'shield', 'star', 'store'];
+const emph = 'Wrap words in *asterisks* to show them in gold italic.';
+
 export const homeFields: Field[] = [
-  { name: 'heroTitle', label: 'Headline', type: 'textarea', group: 'Hero' },
+  { name: 'heroKicker', label: 'Small line above the headline', type: 'text', group: 'Hero' },
+  { name: 'heroTitle', label: 'Headline', type: 'textarea', group: 'Hero', help: emph },
   { name: 'heroSubtitle', label: 'Sub-headline', type: 'textarea', group: 'Hero' },
   { name: 'heroPrimaryCta', label: 'Main button text', type: 'text', group: 'Hero' },
   { name: 'heroPrimaryHref', label: 'Main button link', type: 'text', group: 'Hero' },
   { name: 'heroSecondaryCta', label: 'Second button text', type: 'text', group: 'Hero' },
   { name: 'heroSecondaryHref', label: 'Second button link', type: 'text', group: 'Hero' },
   { name: 'heroResults', label: 'Results floating around the 3D genie', type: 'list', group: 'Hero', help: 'Short phrases (under 32 characters). Up to 6 show on desktop, 4 on phones. Real client numbers work best, e.g. “3× leads in 60 days”.' },
-  { name: 'proofPoints', label: 'Proof points under the hero', type: 'list', group: 'Hero' },
+  { name: 'stats', label: 'Counters under the hero', type: 'repeater', group: 'Hero', help: 'Numbers count up on screen. Use real figures: clients served, videos produced, ad spend managed.', fields: [
+    { name: 'value', label: 'Number', type: 'text', placeholder: '150+' },
+    { name: 'label', label: 'Label', type: 'text' },
+  ] },
+  { name: 'proofPoints', label: 'Countries we serve (shown in the hero)', type: 'list', group: 'Hero' },
 
-  { name: 'thesisTitle', label: 'Title', type: 'text', group: 'Positioning' },
-  { name: 'thesisBody', label: 'Text', type: 'markdown', group: 'Positioning' },
+  { name: 'logosTitle', label: 'Client logos title', type: 'text', group: 'Client logos', help: 'Add the logos themselves under Website → Client logos.' },
 
-  { name: 'methodTitle', label: 'Title', type: 'text', group: 'Method' },
+  { name: 'pillarsTitle', label: 'Title', type: 'text', group: 'We specialise in', help: emph },
+  { name: 'pillars', label: 'Specialities', type: 'repeater', group: 'We specialise in', fields: [
+    { name: 'icon', label: 'Icon', type: 'select', options: iconOpts },
+    { name: 'title', label: 'Title', type: 'text' },
+    { name: 'text', label: 'Text', type: 'textarea' },
+    { name: 'href', label: 'Link', type: 'text' },
+  ] },
+
+  { name: 'methodTitle', label: 'Title', type: 'text', group: 'Method', help: emph },
   { name: 'methodIntro', label: 'Intro', type: 'textarea', group: 'Method' },
   { name: 'methodSteps', label: 'Steps', type: 'repeater', group: 'Method', fields: [
     { name: 'title', label: 'Step', type: 'text' },
     { name: 'text', label: 'Description', type: 'textarea' },
   ] },
 
-  { name: 'servicesTitle', label: 'Title', type: 'text', group: 'Services' },
+  { name: 'servicesTitle', label: 'Title', type: 'text', group: 'Services', help: emph },
   { name: 'servicesIntro', label: 'Intro', type: 'textarea', group: 'Services' },
 
-  { name: 'engineTitle', label: 'Title', type: 'text', group: 'Creative ad engine' },
-  { name: 'engineBody', label: 'Text', type: 'textarea', group: 'Creative ad engine' },
-  { name: 'engineSteps', label: 'Loop stages', type: 'list', group: 'Creative ad engine' },
+  { name: 'milestonesTitle', label: 'Title', type: 'text', group: 'Milestones', help: emph },
+  { name: 'milestones', label: 'Milestones (section hides until you add one)', type: 'repeater', group: 'Milestones', fields: [
+    { name: 'value', label: 'Number', type: 'text', placeholder: '300%' },
+    { name: 'label', label: 'What it means', type: 'text', placeholder: 'Revenue growth for a Coimbatore D2C brand' },
+  ] },
 
-  { name: 'reelsTitle', label: 'Title', type: 'text', group: 'Instagram reels' },
-  { name: 'reelsIntro', label: 'Intro', type: 'textarea', group: 'Instagram reels' },
+  { name: 'engineTitle', label: 'Title', type: 'text', group: 'Creative engine & reels', help: emph },
+  { name: 'engineBody', label: 'Text', type: 'textarea', group: 'Creative engine & reels' },
+  { name: 'engineSteps', label: 'Loop stages', type: 'list', group: 'Creative engine & reels' },
+  { name: 'reelsTitle', label: 'Reels title', type: 'text', group: 'Creative engine & reels', help: emph },
+  { name: 'reelsIntro', label: 'Reels intro', type: 'textarea', group: 'Creative engine & reels' },
 
-  { name: 'msmeTitle', label: 'Title', type: 'text', group: 'MSME mission' },
-  { name: 'msmeBody', label: 'Text', type: 'textarea', group: 'MSME mission' },
+  { name: 'differenceTitle', label: 'Title', type: 'text', group: 'Why Geniemagnet', help: emph },
+  { name: 'differences', label: 'Reasons', type: 'repeater', group: 'Why Geniemagnet', fields: [
+    { name: 'icon', label: 'Icon', type: 'select', options: iconOpts },
+    { name: 'title', label: 'Title', type: 'text' },
+    { name: 'text', label: 'Text', type: 'textarea' },
+  ] },
 
-  { name: 'founderTitle', label: 'Title', type: 'text', group: 'Founder' },
+  { name: 'testimonialsTitle', label: 'Testimonials title', type: 'text', group: 'Results', help: emph },
+
+  { name: 'founderTitle', label: 'Title', type: 'textarea', group: 'Founder', help: emph },
   { name: 'founderBody', label: 'Text', type: 'markdown', group: 'Founder' },
 
-  { name: 'consultHeadline', label: 'Title', type: 'text', group: 'Paid consultation band' },
+  { name: 'consultHeadline', label: 'Title', type: 'text', group: 'Paid consultation band', help: emph },
   { name: 'consultBody', label: 'Text', type: 'textarea', group: 'Paid consultation band' },
 
+  { name: 'faqTitle', label: 'FAQ title', type: 'text', group: 'FAQ & insights', help: emph },
+  { name: 'journalTitle', label: 'Insights title', type: 'text', group: 'FAQ & insights' },
+
+  { name: 'finalCtaTitle', label: 'Title', type: 'text', group: 'Closing call to action', help: emph },
+  { name: 'finalCtaBody', label: 'Text', type: 'textarea', group: 'Closing call to action' },
+
   { name: 'sectionOrder', label: 'Section order (remove a line to hide it)', type: 'list', group: 'Layout',
-    help: 'Available: thesis, method, services, engine, reels, results, msme, founder, consult, faq, journal' },
+    help: 'Available: logos, pillars, method, services, milestones, engine, difference, results, msme, founder, consult, faq, journal, finalcta' },
 
   { name: 'seoTitle', label: 'SEO title', type: 'text', group: 'SEO' },
   { name: 'seoDescription', label: 'Meta description', type: 'textarea', group: 'SEO' },
@@ -178,6 +212,15 @@ export const collections: CollectionDef[] = [
       { name: 'challenge', label: 'Challenge', type: 'textarea' },
       { name: 'solution', label: 'What we did', type: 'textarea' },
       { name: 'results', label: 'Results', type: 'list' },
+      { name: 'order', label: 'Order', type: 'number' },
+    ],
+  },
+  {
+    key: 'logos', label: 'Client logos', singular: 'logo', titleField: 'name', hasStatus: true,
+    description: 'Logos of brands you have worked with. They scroll across the homepage. Transparent PNG or SVG works best.',
+    fields: [
+      { name: 'name', label: 'Brand name', type: 'text' },
+      { name: 'image', label: 'Logo', type: 'image' },
       { name: 'order', label: 'Order', type: 'number' },
     ],
   },

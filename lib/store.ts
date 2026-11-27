@@ -120,7 +120,10 @@ export async function getById(id: string): Promise<Doc | null> {
 export async function getSingleton<T = any>(name: 'settings' | 'home'): Promise<T> {
   const seed = seedDocs().find((d) => d.collection === name)!.data;
   const doc = await getDoc(name, 'main').catch(() => null);
-  return { ...seed, ...(doc?.data || {}) } as T;
+  const stored = doc?.data || {};
+  // a redesign bumps layoutVersion: older saved homepage content is replaced by the new defaults
+  if (seed.layoutVersion && stored.layoutVersion !== seed.layoutVersion) return seed as T;
+  return { ...seed, ...stored } as T;
 }
 
 export async function saveDoc(input: Partial<Doc> & { collection: string }): Promise<Doc> {

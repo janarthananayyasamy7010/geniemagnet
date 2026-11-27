@@ -10,7 +10,7 @@ export default async function Contact() {
   const wa = s.whatsapp?.replace(/\D/g, '');
   return (
     <>
-      <PageHero title="Tell us what you want to change." intro="For AI consulting and high-ticket engagements, the fastest route is the AI Audit Session. For everything else, write to us here." />
+      <PageHero kicker="Contact" title="Tell us what you want to *change.*" intro="For AI consulting and high-ticket engagements, the fastest route is the AI Audit Session. For everything else, write to us here." />
       <div className="wrap py-16 lg:py-24 grid gap-14 lg:grid-cols-[1.2fr_0.8fr]">
         <LeadForm source="contact" />
         <aside className="grid gap-8 self-start text-[15px]">

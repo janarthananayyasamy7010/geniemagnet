@@ -3,6 +3,10 @@ import Image from 'next/image';
 import HeroVisual from '@/components/HeroVisual';
 import Reels from '@/components/Reels';
 import GenieMark from '@/components/GenieMark';
+import Rich from '@/components/Rich';
+import CountUp from '@/components/CountUp';
+import Icon from '@/components/Icon';
+import CtaBand from '@/components/CtaBand';
 import Faq, { faqJsonLd } from '@/components/Faq';
 import EngineLoop from '@/components/EngineLoop';
 import { getHome, getSettings, getPosts, safeList, md, pageMeta, JsonLd, postDate } from '@/lib/site';
@@ -14,44 +18,80 @@ export async function generateMetadata() {
   return pageMeta({ title: h.seoTitle, description: h.seoDescription, path: '/' });
 }
 
-const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
-const capabilities = ['AI business audits', 'AI sales assistants', 'Workflow automation', 'CRM systems', 'WhatsApp automation', 'LMS for coaches', 'Personal branding', 'Video production', 'Meta ads', 'Websites for MSMEs'];
+const serviceIcon: Record<string, string> = {
+  'ai-consulting': 'brain', 'authority-marketing-personal-branding': 'crown', 'meta-ads-creative-production': 'play',
+  'lms-for-coaches': 'book', 'crm-whatsapp-automation': 'chat', 'website-development-msme': 'store',
+};
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+function Head({ title, intro, center }: { title: string; intro?: string; center?: boolean }) {
+  return (
+    <div className={`grid gap-5 ${center ? 'text-center justify-items-center' : 'lg:grid-cols-[1.1fr_1fr] lg:items-end'} mb-12 lg:mb-16`}>
+      <h2 className={`h2 ${center ? 'max-w-[20ch]' : 'max-w-[16ch]'}`}><Rich text={title} /></h2>
+      {intro && <p className={`lede ${center ? 'mx-auto' : ''}`}>{intro}</p>}
+    </div>
+  );
+}
 
 export default async function Home() {
-  const [h, s, services, reels, cases, testimonials, faqs, posts] = await Promise.all([
-    getHome(), getSettings(), safeList<any>('services'), safeList<any>('reels'), safeList<any>('cases'), safeList<any>('testimonials'), safeList<any>('faqs'), getPosts(),
+  const [h, s, services, reels, cases, testimonials, faqs, posts, logos] = await Promise.all([
+    getHome(), getSettings(), safeList<any>('services'), safeList<any>('reels'), safeList<any>('cases'), safeList<any>('testimonials'), safeList<any>('faqs'), getPosts(), safeList<any>('logos'),
   ]);
-  const flagship = services.filter((d) => d.data.tier === 'Flagship');
-  const growth = services.filter((d) => d.data.tier === 'Growth');
-  const essentials = services.filter((d) => d.data.tier === 'Essentials');
   const homeFaqs = faqs.filter((f) => f.data.page !== 'consultation').map((f) => f.data);
+  const milestones = (h.milestones || []).filter((m) => m.value);
 
   const sections: Record<string, React.ReactNode> = {
-    thesis: (
-      <section key="thesis" className="section">
-        <div className="wrap grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-24 items-start">
-          <h2 className="h2 max-w-[14ch]">{h.thesisTitle}</h2>
-          <div className="prose" dangerouslySetInnerHTML={{ __html: md(h.thesisBody) }} />
+    logos: logos.length ? (
+      <section key="logos" className="py-12 border-b border-line overflow-hidden">
+        <p className="text-center text-sm font-semibold text-muted mb-8">{h.logosTitle}</p>
+        <div className="marquee items-center">
+          {[...logos, ...logos, ...logos].map((l, i) => (
+            <span key={i} className="px-10 shrink-0 grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {l.data.image ? <img src={l.data.image} alt={l.data.name} className="h-10 w-auto object-contain" /> : <span className="font-serif text-xl">{l.data.name}</span>}
+            </span>
+          ))}
+        </div>
+      </section>
+    ) : null,
+
+    pillars: (
+      <section key="pillars" className="section">
+        <div className="wrap">
+          <Head title={h.pillarsTitle} center />
+          <div className="grid gap-5 md:grid-cols-3">
+            {h.pillars.map((p, i) => (
+              <Link key={p.title} href={p.href || '/services'} className={`card-lift group relative rounded-[28px] p-8 lg:p-10 overflow-hidden ${i === 0 ? 'night on-dark' : 'bg-mist'}`}>
+                {i === 0 && <div className="absolute inset-0 night-glow opacity-80" />}
+                <div className="relative">
+                  <span className={`size-14 rounded-2xl grid place-items-center ${i === 0 ? 'bg-white/10 text-[color:var(--gold)]' : 'bg-white text-blue'}`}><Icon name={p.icon} className="size-7" /></span>
+                  <h3 className="h3 mt-8">{p.title}</h3>
+                  <p className={`mt-3 leading-relaxed ${i === 0 ? 'text-white/70' : 'text-muted'}`}>{p.text}</p>
+                  <span className={`mt-8 inline-flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider ${i === 0 ? 'text-[color:var(--gold)]' : 'text-blue'}`}>Learn more <Icon name="arrow" className="size-4 transition-transform group-hover:translate-x-1" /></span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
     ),
 
     method: (
-      <section key="method" className="section bg-white border-y border-line">
-        <div className="wrap">
-          <div className="grid gap-6 lg:grid-cols-[1fr_1fr] items-end">
-            <h2 className="h2">{h.methodTitle}</h2>
-            <p className="lede">{h.methodIntro}</p>
-          </div>
-          <ol className="mt-16 grid gap-px bg-line border border-line rounded-2xl overflow-hidden sm:grid-cols-2 lg:grid-cols-5">
+      <section key="method" className="night on-dark relative overflow-hidden section">
+        <div className="absolute inset-0 grid-lines" />
+        <div className="relative wrap">
+          <Head title={h.methodTitle} intro={h.methodIntro} />
+          <ol className="grid gap-4 md:grid-cols-5">
             {h.methodSteps.map((st, i) => (
-              <li key={st.title} className="bg-white p-7 lg:p-8 flex flex-col">
-                <span className="font-serif text-gold text-2xl">{roman[i]}</span>
-                <h3 className="h3 mt-8">{st.title}</h3>
-                <p className="mt-3 text-[15px] text-muted leading-relaxed">{st.text}</p>
+              <li key={st.title} className="relative rounded-3xl border border-white/12 bg-white/[.04] p-6 lg:p-7 backdrop-blur">
+                <span className="font-serif text-5xl text-transparent" style={{ WebkitTextStroke: '1.5px color-mix(in oklab, var(--gold) 80%, white)' }}>{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="h3 mt-6">{st.title}</h3>
+                <p className="mt-3 text-[15px] text-white/65 leading-relaxed">{st.text}</p>
+                {i < h.methodSteps.length - 1 && <span className="hidden md:block absolute top-12 -right-3 text-[color:var(--gold)] z-10"><Icon name="arrow" className="size-5" /></span>}
               </li>
             ))}
           </ol>
+          <div className="mt-12"><Link href="/consultation" className="btn btn-gold">Start with the audit</Link></div>
         </div>
       </section>
     ),
@@ -59,121 +99,139 @@ export default async function Home() {
     services: (
       <section key="services" className="section">
         <div className="wrap">
-          <div className="grid gap-6 lg:grid-cols-[1fr_1fr] items-end">
-            <h2 className="h2">{h.servicesTitle}</h2>
-            <p className="lede">{h.servicesIntro}</p>
+          <Head title={h.servicesTitle} intro={h.servicesIntro} />
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((d) => {
+              const flag = d.data.tier === 'Flagship';
+              return (
+                <Link key={d.id} href={`/services/${d.slug}`} className={`card-lift group rounded-[24px] bg-white p-7 lg:p-8 border ${flag ? 'border-[color:var(--gold)]/60' : 'border-line'} flex flex-col`}>
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="size-12 rounded-xl grid place-items-center bg-mist text-blue"><Icon name={serviceIcon[d.slug] || 'bolt'} /></span>
+                    <span className={`text-[11px] font-extrabold uppercase tracking-[.14em] ${flag ? 'text-gold' : 'text-muted'}`}>{d.data.tier}</span>
+                  </div>
+                  <h3 className="h3 mt-7">{d.data.title}</h3>
+                  <p className="mt-3 text-[15px] text-muted leading-relaxed flex-1">{d.data.tagline}</p>
+                  <span className="mt-7 inline-flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-ink group-hover:text-blue">Learn more <Icon name="arrow" className="size-4 transition-transform group-hover:translate-x-1" /></span>
+                </Link>
+              );
+            })}
           </div>
+        </div>
+      </section>
+    ),
 
-          <div className="mt-16 grid gap-6 lg:grid-cols-2">
-            {flagship.map((d) => (
-              <Link key={d.id} href={`/services/${d.slug}`} className="group relative rounded-[28px] bg-white p-8 lg:p-11 border border-line hover:border-gold transition-colors overflow-hidden">
-                <div className="absolute inset-x-0 top-0 goldline" />
-                <p className="text-sm text-gold font-semibold">Flagship engagement</p>
-                <h3 className="font-serif text-[2rem] lg:text-[2.5rem] leading-[1.08] mt-5 max-w-[16ch]">{d.data.title}</h3>
-                <p className="mt-4 text-lg">{d.data.tagline}</p>
-                <ul className="mt-8 grid gap-2.5 text-[15px] text-muted">
-                  {d.data.features.slice(0, 4).map((f: string) => (
-                    <li key={f} className="flex gap-3"><span className="mt-[9px] size-1.5 rounded-full bg-gold shrink-0" />{f}</li>
-                  ))}
-                </ul>
-                <p className="mt-10 font-semibold group-hover:text-gold transition-colors">View the engagement</p>
-              </Link>
+    milestones: milestones.length ? (
+      <section key="milestones" className="section bg-mist">
+        <div className="wrap">
+          <Head title={h.milestonesTitle} center />
+          <div className={`grid gap-5 sm:grid-cols-2 ${milestones.length >= 3 ? 'lg:grid-cols-3' : ''}`}>
+            {milestones.map((m) => (
+              <div key={m.label} className="rounded-[24px] bg-white p-8 lg:p-10 text-center">
+                <p className="display text-[clamp(3rem,6vw,4.6rem)] text-blue"><CountUp value={m.value} /></p>
+                <p className="mt-3 text-muted">{m.label}</p>
+              </div>
             ))}
           </div>
+        </div>
+      </section>
+    ) : null,
 
-          <div className="mt-14">
-            <p className="font-semibold mb-2">Growth services</p>
-            <ul className="border-t border-line">
-              {growth.map((d) => (
-                <li key={d.id} className="border-b border-line">
-                  <Link href={`/services/${d.slug}`} className="group grid gap-2 md:grid-cols-[1.1fr_1.4fr_auto] md:items-center py-7">
-                    <span className="font-serif text-2xl lg:text-[1.75rem] leading-tight group-hover:text-blue transition-colors">{d.data.title}</span>
-                    <span className="text-muted">{d.data.tagline}</span>
-                    <span className="text-sm font-semibold md:text-right">View service</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+    engine: (
+      <section key="engine" className="night on-dark relative overflow-hidden section">
+        <div className="absolute inset-0 night-glow" />
+        <div className="relative wrap">
+          <div className="grid gap-14 lg:grid-cols-[1fr_1fr] items-center">
+            <div>
+              <h2 className="h2 max-w-[15ch]"><Rich text={h.engineTitle} /></h2>
+              <p className="mt-6 text-white/70 text-lg leading-relaxed max-w-[36em]">{h.engineBody}</p>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Link href="/services/meta-ads-creative-production" className="btn btn-gold">How we run Meta ads</Link>
+                {s.instagram && <a href={s.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-light">Follow @{s.instagramHandle}</a>}
+              </div>
+            </div>
+            <EngineLoop steps={h.engineSteps} />
           </div>
+          <div className="mt-20">
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+              <h3 className="h2 !text-[clamp(1.8rem,3.4vw,2.6rem)]"><Rich text={h.reelsTitle} /></h3>
+              <p className="text-white/60 max-w-md">{h.reelsIntro}</p>
+            </div>
+            <Reels handle={s.instagramHandle} profileUrl={s.instagram} pinned={reels.map((r) => r.data.url).filter(Boolean)} />
+          </div>
+        </div>
+      </section>
+    ),
 
-          {essentials.length > 0 && (
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
-              <span className="font-semibold">For MSMEs:</span>
-              {essentials.map((d) => <Link key={d.id} href={`/services/${d.slug}`} className="link">{d.data.title}</Link>)}
-              <Link href="/services/crm-whatsapp-automation" className="link">WhatsApp automation</Link>
+    difference: (
+      <section key="difference" className="section">
+        <div className="wrap">
+          <Head title={h.differenceTitle} center />
+          <div className="grid gap-px bg-line rounded-[28px] overflow-hidden border border-line sm:grid-cols-2 lg:grid-cols-3">
+            {h.differences.map((d) => (
+              <div key={d.title} className="bg-white p-8 lg:p-10">
+                <span className="text-gold"><Icon name={d.icon} className="size-8" /></span>
+                <h3 className="h3 mt-6">{d.title}</h3>
+                <p className="mt-3 text-muted leading-relaxed">{d.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    ),
+
+    results: cases.length + testimonials.length ? (
+      <section key="results" className="section bg-mist">
+        <div className="wrap">
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
+            <h2 className="h2 max-w-[14ch]"><Rich text={h.testimonialsTitle} /></h2>
+            {s.googleRating && (
+              <a href={s.googleReviewsUrl || s.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-full bg-white px-5 py-3 border border-line">
+                <span className="flex text-gold">{[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="star" className="size-4 fill-current" />)}</span>
+                <span className="font-extrabold">{s.googleRating}</span><span className="text-sm text-muted">on Google</span>
+              </a>
+            )}
+          </div>
+          {testimonials.length > 0 && (
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {testimonials.slice(0, 6).map((t) => (
+                <figure key={t.id} className="rounded-[24px] bg-white p-8 flex flex-col">
+                  <span className="font-[family-name:var(--italic)] text-6xl leading-none text-gold">“</span>
+                  <blockquote className="text-lg leading-relaxed flex-1">{t.data.quote}</blockquote>
+                  <figcaption className="mt-6 flex items-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {t.data.photo ? <img src={t.data.photo} alt="" className="size-11 rounded-full object-cover" /> : <span className="size-11 rounded-full bg-mist grid place-items-center font-bold text-blue">{t.data.name?.[0]}</span>}
+                    <span><span className="block font-bold">{t.data.name}</span><span className="block text-sm text-muted">{t.data.role}</span></span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+          {cases.length > 0 && (
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {cases.slice(0, 3).map((c) => (
+                <Link key={c.id} href="/work" className="card-lift rounded-[24px] bg-white overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {c.data.image && <img src={c.data.image} alt="" className="aspect-[16/10] w-full object-cover" />}
+                  <div className="p-7">
+                    <p className="text-sm text-muted">{c.data.client}{c.data.industry ? `, ${c.data.industry}` : ''}</p>
+                    <h3 className="h3 mt-2">{c.data.title}</h3>
+                  </div>
+                </Link>
+              ))}
             </div>
           )}
         </div>
       </section>
-    ),
-
-    engine: (
-      <section key="engine" className="section bg-ink text-white overflow-hidden">
-        <div className="wrap grid gap-14 lg:grid-cols-[1fr_1fr] items-center">
-          <div>
-            <h2 className="h2 max-w-[15ch]">{h.engineTitle}</h2>
-            <p className="mt-6 text-white/70 text-lg leading-relaxed max-w-[36em]">{h.engineBody}</p>
-            <Link href="/services/meta-ads-creative-production" className="btn btn-ghost-light mt-10">How we run Meta ads</Link>
-          </div>
-          <EngineLoop steps={h.engineSteps} />
-        </div>
-      </section>
-    ),
-
-    reels: (
-      <section key="reels" className="section">
-        <div className="wrap">
-          <div className="grid gap-6 lg:grid-cols-[1fr_1fr] items-end mb-12">
-            <h2 className="h2">{h.reelsTitle}</h2>
-            <div>
-              <p className="lede">{h.reelsIntro}</p>
-              {s.instagram && <a href={s.instagram} target="_blank" rel="noopener noreferrer" className="link inline-block mt-4 font-semibold">Follow @{s.instagramHandle || 'genie_magnet'}</a>}
-            </div>
-          </div>
-          <Reels handle={s.instagramHandle} profileUrl={s.instagram} pinned={reels.map((r) => r.data.url).filter(Boolean)} />
-        </div>
-      </section>
-    ),
-
-    results:
-      cases.length + testimonials.length > 0 ? (
-        <section key="results" className="section bg-white border-y border-line">
-          <div className="wrap">
-            <h2 className="h2">Results our clients talk about</h2>
-            {cases.length > 0 && (
-              <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {cases.slice(0, 3).map((c) => (
-                  <article key={c.id} className="rounded-2xl border border-line p-7">
-                    <p className="text-sm text-muted">{c.data.client}{c.data.industry ? `, ${c.data.industry}` : ''}</p>
-                    <h3 className="h3 mt-3">{c.data.title}</h3>
-                    <ul className="mt-5 grid gap-2 text-[15px]">{(c.data.results || []).map((r: string) => <li key={r} className="flex gap-3"><span className="mt-[9px] size-1.5 rounded-full bg-gold shrink-0" />{r}</li>)}</ul>
-                  </article>
-                ))}
-              </div>
-            )}
-            {testimonials.length > 0 && (
-              <div className="mt-14 grid gap-10 lg:grid-cols-2">
-                {testimonials.slice(0, 4).map((t) => (
-                  <figure key={t.id}>
-                    <blockquote className="font-serif text-2xl leading-snug">“{t.data.quote}”</blockquote>
-                    <figcaption className="mt-4 text-sm"><span className="font-semibold">{t.data.name}</span> <span className="text-muted">{t.data.role}</span></figcaption>
-                  </figure>
-                ))}
-              </div>
-            )}
-            <Link href="/work" className="btn btn-line mt-12">See more work</Link>
-          </div>
-        </section>
-      ) : null,
+    ) : null,
 
     msme: (
-      <section key="msme" className="section" style={{ background: 'var(--blue-soft)' }}>
-        <div className="wrap grid gap-8 lg:grid-cols-[1fr_1fr] items-center">
-          <h2 className="h2 max-w-[14ch]">{h.msmeTitle}</h2>
+      <section key="msme" className="section bg-mist">
+        <div className="wrap grid gap-8 lg:grid-cols-2 items-center">
+          <h2 className="h2 max-w-[14ch]"><Rich text={h.msmeTitle} /></h2>
           <div>
             <p className="text-lg leading-relaxed">{h.msmeBody}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/services/website-development-msme" className="btn btn-ink">Websites for small businesses</Link>
+              <Link href="/services/website-development-msme" className="btn btn-ink">Websites for MSMEs</Link>
               <Link href="/services/crm-whatsapp-automation" className="btn btn-line">WhatsApp & CRM</Link>
             </div>
           </div>
@@ -183,115 +241,142 @@ export default async function Home() {
 
     founder: (
       <section key="founder" className="section">
-        <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] items-center">
-          <div className="relative aspect-[4/5] rounded-[28px] overflow-hidden bg-white border border-line">
+        <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr] items-center">
+          <div className="relative aspect-[4/5] rounded-[32px] overflow-hidden night">
             {s.founderPhoto ? (
               <Image src={s.founderPhoto} alt={s.founder} fill className="object-cover" sizes="(min-width:1024px) 40vw, 100vw" />
             ) : (
-              <div className="absolute inset-0 grid place-items-center" style={{ background: 'radial-gradient(circle at 50% 45%, var(--blue-soft), white 70%)' }}><GenieMark size={240} /></div>
+              <>
+                <div className="absolute inset-0 night-glow" />
+                <div className="absolute inset-0 grid place-items-center"><GenieMark size={260} className="drop-shadow-[0_30px_60px_rgba(3,159,255,.5)]" /></div>
+              </>
             )}
-            <div className="absolute inset-x-0 bottom-0 goldline" />
+            <div className="absolute left-5 bottom-5 rounded-full bg-white/90 backdrop-blur px-4 py-2 text-sm font-bold text-ink">{s.founder}, Founder</div>
           </div>
           <div>
-            <h2 className="h2">{h.founderTitle}</h2>
+            <p className="kicker">Meet the founder</p>
+            <h2 className="h2 mt-5 !text-[clamp(1.9rem,3.6vw,3rem)]"><Rich text={h.founderTitle} /></h2>
             <div className="prose mt-8" dangerouslySetInnerHTML={{ __html: md(h.founderBody) }} />
-            <Link href="/about" className="link inline-block mt-8 font-semibold">More about Geniemagnet</Link>
+            <Link href="/about" className="btn btn-line mt-10">Read our story</Link>
           </div>
         </div>
       </section>
     ),
 
     consult: (
-      <section key="consult" className="relative bg-ink text-white overflow-hidden">
+      <section key="consult" className="night on-dark relative overflow-hidden">
+        <div className="absolute inset-0 night-glow" />
         <div className="absolute inset-x-0 top-0 goldline" />
-        <GenieMark size={520} light className="absolute -left-24 -bottom-24 opacity-[0.04] pointer-events-none" />
-        <div className="wrap section grid gap-12 lg:grid-cols-[1.3fr_1fr] items-center">
+        <div className="relative wrap section grid gap-12 lg:grid-cols-[1.3fr_1fr] items-center">
           <div>
-            <h2 className="h2 max-w-[16ch]">{h.consultHeadline}</h2>
+            <h2 className="h2 max-w-[16ch]"><Rich text={h.consultHeadline} /></h2>
             <p className="mt-6 text-white/70 text-lg leading-relaxed max-w-[36em]">{h.consultBody}</p>
           </div>
-          <div className="rounded-[24px] border border-white/15 p-8 lg:p-10 bg-white/[.03]">
-            <p className="font-serif text-2xl">{s.consultTitle}</p>
-            <p className="mt-2 text-white/60">{s.consultDuration}</p>
-            <div className="mt-8 flex items-baseline gap-4 flex-wrap">
-              <span className="font-serif text-5xl text-[color:var(--gold-soft)]">{s.consultFeeINR}</span>
-              {s.consultFeeUSD && <span className="text-white/60">or {s.consultFeeUSD} outside India</span>}
+          <div className="rounded-[28px] p-[1.5px]" style={{ background: 'linear-gradient(135deg, var(--gold), transparent 45%, color-mix(in oklab, var(--gold) 60%, transparent))' }}>
+            <div className="rounded-[27px] bg-night p-8 lg:p-10">
+              <p className="font-serif text-2xl">{s.consultTitle}</p>
+              <p className="mt-2 text-white/60">{s.consultDuration}</p>
+              <div className="mt-8 flex items-baseline gap-4 flex-wrap">
+                <span className="display text-6xl text-[color:var(--gold-soft)]">{s.consultFeeINR}</span>
+                {s.consultFeeUSD && <span className="text-white/60">or {s.consultFeeUSD} outside India</span>}
+              </div>
+              {s.consultCredit && <p className="mt-4 text-sm text-white/60">{s.consultCredit}</p>}
+              <Link href="/consultation" className="btn btn-gold w-full mt-8">Book your session</Link>
             </div>
-            {s.consultCredit && <p className="mt-4 text-sm text-white/60">{s.consultCredit}</p>}
-            <Link href="/consultation" className="btn btn-gold w-full mt-8">Apply for the session</Link>
           </div>
         </div>
       </section>
     ),
 
-    faq:
-      homeFaqs.length > 0 ? (
-        <section key="faq" className="section">
-          <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <h2 className="h2">Questions founders ask us</h2>
-            <Faq items={homeFaqs} />
+    faq: homeFaqs.length ? (
+      <section key="faq" className="section">
+        <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <h2 className="h2"><Rich text={h.faqTitle} /></h2>
+            <p className="mt-5 text-muted">Still unsure? <Link href="/contact" className="link font-semibold">Talk to our team</Link>.</p>
           </div>
-          <JsonLd data={faqJsonLd(homeFaqs)} />
-        </section>
-      ) : null,
+          <Faq items={homeFaqs} />
+        </div>
+        <JsonLd data={faqJsonLd(homeFaqs)} />
+      </section>
+    ) : null,
 
-    journal:
-      posts.length > 0 ? (
-        <section key="journal" className="section bg-white border-t border-line">
-          <div className="wrap">
-            <div className="flex items-end justify-between gap-6 flex-wrap">
-              <h2 className="h2">Insights</h2>
-              <Link href="/blog" className="link font-semibold">All articles</Link>
-            </div>
-            <div className="mt-12 grid gap-10 md:grid-cols-3">
-              {posts.slice(0, 3).map((p) => (
-                <Link key={p.id} href={`/blog/${p.slug}`} className="group block border-t border-ink pt-6">
-                  <time className="text-sm text-muted" dateTime={postDate(p)}>{new Date(postDate(p)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
-                  <h3 className="h3 mt-3 group-hover:text-blue transition-colors">{p.data.title}</h3>
-                  <p className="mt-3 text-[15px] text-muted">{p.data.excerpt}</p>
-                </Link>
-              ))}
-            </div>
+    journal: posts.length ? (
+      <section key="journal" className="section bg-mist">
+        <div className="wrap">
+          <div className="flex items-end justify-between gap-6 flex-wrap mb-12">
+            <h2 className="h2"><Rich text={h.journalTitle} /></h2>
+            <Link href="/blog" className="btn btn-line">All articles</Link>
           </div>
-        </section>
-      ) : null,
+          <div className="grid gap-5 md:grid-cols-3">
+            {posts.slice(0, 3).map((p) => (
+              <Link key={p.id} href={`/blog/${p.slug}`} className="card-lift group rounded-[24px] bg-white overflow-hidden flex flex-col">
+                <div className="relative aspect-[16/10] night overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {p.data.cover ? <img src={p.data.cover} alt="" className="absolute inset-0 size-full object-cover" /> : <><div className="absolute inset-0 night-glow" /><GenieMark size={90} className="absolute right-5 bottom-4 opacity-60" /><span className="absolute left-6 top-6 text-[11px] font-extrabold uppercase tracking-[.14em] text-[color:var(--gold)]">{(p.data.tags || [])[0] || 'Insight'}</span></>}
+                </div>
+                <div className="p-7 flex-1 flex flex-col">
+                  <time className="text-sm text-muted" dateTime={postDate(p)}>{fmt(postDate(p))}</time>
+                  <h3 className="h3 mt-2 group-hover:text-blue transition-colors">{p.data.title}</h3>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    ) : null,
+
+    finalcta: <CtaBand key="finalcta" title={h.finalCtaTitle} text={h.finalCtaBody} />,
   };
 
   return (
     <>
       {/* ───── Hero ───── */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10" style={{ background: 'radial-gradient(60% 70% at 78% 38%, color-mix(in oklab, var(--blue) 12%, transparent), transparent 70%), radial-gradient(40% 50% at 70% 80%, color-mix(in oklab, var(--gold) 10%, transparent), transparent 70%)' }} />
-        <div className="wrap grid lg:grid-cols-[1.15fr_1fr] items-center min-h-[calc(100svh-110px)] py-10 lg:py-0">
+      <section className="night on-dark relative overflow-hidden">
+        <div className="absolute inset-0 night-glow" />
+        <div className="absolute inset-0 grid-lines" />
+        <div className="relative wrap grid lg:grid-cols-[1.1fr_1fr] items-center lg:min-h-[calc(100svh-150px)] pt-4 pb-10 lg:py-0">
           <div className="order-2 lg:order-1 relative z-10">
-            <h1 className="rise display text-[clamp(2.5rem,5.6vw,4.8rem)] max-w-[15ch]">{h.heroTitle}</h1>
-            <p className="rise lede mt-7" style={{ animationDelay: '.15s' }}>{h.heroSubtitle}</p>
+            {h.heroKicker && <p className="rise kicker">{h.heroKicker}</p>}
+            <h1 className="rise display mt-6 text-[clamp(2.6rem,6.4vw,5.6rem)] max-w-[13ch]" style={{ animationDelay: '.08s' }}><Rich text={h.heroTitle} /></h1>
+            <p className="rise lede mt-7" style={{ animationDelay: '.18s' }}>{h.heroSubtitle}</p>
             <div className="rise mt-10 flex flex-wrap gap-3" style={{ animationDelay: '.3s' }}>
               <Link href={h.heroPrimaryHref} className="btn btn-gold">{h.heroPrimaryCta}</Link>
-              <Link href={h.heroSecondaryHref} className="btn btn-line">{h.heroSecondaryCta}</Link>
+              <Link href={h.heroSecondaryHref} className="btn btn-ghost-light">{h.heroSecondaryCta}</Link>
             </div>
+            {h.proofPoints?.length > 0 && (
+              <p className="rise mt-10 text-sm text-white/55" style={{ animationDelay: '.42s' }}>
+                Working with founders in <span className="text-white/85 font-semibold">{h.proofPoints.join(', ')}</span>
+              </p>
+            )}
           </div>
-          <div className="order-1 lg:order-2 relative h-[340px] sm:h-[440px] lg:h-[680px] -mx-5 lg:mx-0 lg:-mr-16">
+          <div className="order-1 lg:order-2 relative h-[360px] sm:h-[460px] lg:h-[700px] -mx-5 lg:mx-0 lg:-mr-16">
             <HeroVisual gold={s.colorGold} blue={s.colorBlue} results={h.heroResults || []} />
           </div>
         </div>
-        <div className="wrap pb-10">
-          <ul className="rise flex flex-wrap gap-y-3 text-[15px] text-muted" style={{ animationDelay: '.45s' }}>
-            {h.proofPoints.map((p, i) => (
-              <li key={p} className={`pr-6 mr-6 ${i < h.proofPoints.length - 1 ? 'border-r border-[color:var(--gold)]/40' : ''}`}>{p}</li>
-            ))}
-          </ul>
-        </div>
+        {h.stats?.length > 0 && (
+          <div className="relative wrap pb-14 lg:pb-16">
+            <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-[24px] overflow-hidden bg-white/10 border border-white/10">
+              {h.stats.map((st) => (
+                <div key={st.label} className="bg-night/80 backdrop-blur px-6 py-7 lg:px-8">
+                  <dt className="sr-only">{st.label}</dt>
+                  <dd className="display text-[clamp(2rem,3.6vw,3rem)] text-white"><CountUp value={st.value} /></dd>
+                  <dd className="mt-1 text-sm text-white/55">{st.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
       </section>
 
       {/* ───── Capability marquee ───── */}
-      <div className="border-y border-line bg-white overflow-hidden py-6" aria-label="Capabilities">
+      <div className="bg-[color:var(--gold)] text-night overflow-hidden py-4" aria-label="Capabilities">
         <div className="marquee">
-          {[...capabilities, ...capabilities].map((c, i) => (
-            <span key={i} className="font-serif italic text-2xl lg:text-3xl px-8 whitespace-nowrap flex items-center gap-16">
-              {c}<span className="size-1.5 rounded-full bg-gold" aria-hidden />
+          {[0, 1].flatMap((k) => ['AI audits', 'AI sales assistants', 'Workflow automation', 'CRM systems', 'WhatsApp automation', 'LMS for coaches', 'Personal branding', 'Video production', 'Meta ads', 'Websites for MSMEs'].map((c) => (
+            <span key={k + c} className="font-serif text-lg lg:text-xl px-7 whitespace-nowrap flex items-center gap-14 uppercase tracking-wide">
+              {c}<GenieMark size={22} className="opacity-80" />
             </span>
-          ))}
+          )))}
         </div>
       </div>
 

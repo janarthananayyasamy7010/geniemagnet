@@ -10,7 +10,7 @@ export default async function Pricing() {
   const [s, services] = await Promise.all([getSettings(), safeList<any>('services')]);
   return (
     <>
-      <PageHero title="How we price our work." intro="Every engagement is scoped to your business. Here is how each service is structured. Taxes such as GST apply where required; advertising spend is paid separately to the platforms." />
+      <PageHero kicker="Pricing" title="How we price *our work.*" intro="Every engagement is scoped to your business. Here is how each service is structured. Taxes such as GST apply where required; advertising spend is paid separately to the platforms." />
       <section className="wrap section">
         <div className="rounded-[24px] bg-ink text-white p-8 lg:p-10 grid gap-6 lg:grid-cols-[1.5fr_1fr] items-center relative overflow-hidden">
           <div className="absolute inset-x-0 top-0 goldline" />

@@ -11,7 +11,7 @@ export default function SingletonEditor({ name, title, sub, fields, defaults, vi
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    api.list(name).then((d) => { const m = d.find((x) => x.slug === 'main') || null; setDoc(m); setData({ ...defaults, ...(m?.data || {}) }); }).catch((e) => toast(e.message, 'error'));
+    api.list(name).then((d) => { const m = d.find((x) => x.slug === 'main') || null; setDoc(m); setData(defaults.layoutVersion && m?.data?.layoutVersion !== defaults.layoutVersion ? { ...defaults } : { ...defaults, ...(m?.data || {}) }); }).catch((e) => toast(e.message, 'error'));
   }, [name, defaults]);
   useEffect(() => {
     const h = (e: BeforeUnloadEvent) => { if (dirty) e.preventDefault(); };

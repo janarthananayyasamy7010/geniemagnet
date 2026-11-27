@@ -20,7 +20,7 @@ export default async function Services() {
   const services = await safeList<any>('services');
   return (
     <>
-      <PageHero title="Everything a founder-led business needs to scale without the founder." intro="Three tiers, one goal: a company that sells, serves and grows on systems you own." />
+      <PageHero kicker="Services" title="Everything you need to scale *without the founder.*" intro="Three tiers, one goal: a company that sells, serves and grows on systems you own." />
       {tiers.map(([tier, blurb]) => {
         const list = services.filter((s) => s.data.tier === tier);
         if (!list.length) return null;

@@ -11,7 +11,7 @@ export default async function Reels({ handle, profileUrl, pinned }: { handle?: s
   const url = profileUrl || (handle ? `https://www.instagram.com/${handle}/` : '');
   if (!url) return null;
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-ink gap-3">
+    <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-blue gap-3">
       <GenieMark size={22} light />
       Watch our reels on Instagram @{handle || 'genie_magnet'}
     </a>

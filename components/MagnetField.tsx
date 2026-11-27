@@ -58,7 +58,7 @@ function Genie({ blue, gold, still }: { blue: string; gold: string; still: boole
   return (
     <group ref={ref}>
       <mesh geometry={geo} scale={2.45}>
-        <meshPhysicalMaterial color={blue} metalness={0.1} roughness={0.32} clearcoat={0.6} clearcoatRoughness={0.15} envMapIntensity={0.55} />
+        <meshPhysicalMaterial color={blue} metalness={0.05} roughness={0.28} clearcoat={0.8} clearcoatRoughness={0.12} envMapIntensity={0.3} emissive={blue} emissiveIntensity={0.12} />
       </mesh>
       {/* the magnet halo the genie rises from */}
       <mesh rotation={[Math.PI / 2 - 0.18, 0, 0]} position={[0.05, -0.7, 0]}>

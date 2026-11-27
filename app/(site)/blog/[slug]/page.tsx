@@ -33,14 +33,17 @@ export default async function Post({ params }: P) {
   return (
     <>
       <article>
-        <header className="narrow pt-14 lg:pt-20 pb-10">
-          <nav className="text-sm text-muted mb-8"><Link href="/blog" className="hover:text-ink">Insights</Link></nav>
-          <h1 className="display text-[clamp(2.3rem,5vw,3.9rem)]">{p.title}</h1>
+        <header className="night on-dark relative overflow-hidden">
+          <div className="absolute inset-0 night-glow" />
+          <div className="relative narrow pt-14 lg:pt-20 pb-14">
+          <nav className="text-sm text-white/55 mb-8"><Link href="/blog" className="hover:text-white">Insights</Link></nav>
+          <h1 className="display text-[clamp(2.1rem,4.6vw,3.6rem)]">{p.title}</h1>
           <p className="lede mt-6">{p.excerpt}</p>
-          <p className="mt-8 text-sm text-muted">{p.author || 'Geniemagnet'}, <time dateTime={date}>{new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>, {Math.max(1, Math.round(words / 220))} min read</p>
+          <p className="mt-8 text-sm text-white/55">{p.author || 'Geniemagnet'}, <time dateTime={date}>{new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>, {Math.max(1, Math.round(words / 220))} min read</p>
+          </div>
         </header>
-        {p.cover && <div className="wrap mb-12"><div className="relative aspect-[2/1] rounded-[24px] overflow-hidden"><Image src={p.cover} alt={p.title} fill priority className="object-cover" sizes="100vw" /></div></div>}
-        <div className="narrow prose pb-20" dangerouslySetInnerHTML={{ __html: html }} />
+        {p.cover && <div className="wrap mt-12"><div className="relative aspect-[2/1] rounded-[24px] overflow-hidden"><Image src={p.cover} alt={p.title} fill priority className="object-cover" sizes="100vw" /></div></div>}
+        <div className="narrow prose py-14 lg:py-20" dangerouslySetInnerHTML={{ __html: html }} />
       </article>
       {more.length > 0 && (
         <section className="narrow pb-20">

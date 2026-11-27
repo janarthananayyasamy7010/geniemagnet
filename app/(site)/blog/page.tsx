@@ -12,7 +12,7 @@ export default async function Blog() {
   const [lead, ...rest] = posts;
   return (
     <>
-      <PageHero title="Insights" intro="How founder-led businesses use AI, systems and creative to grow — written from inside our client work." />
+      <PageHero kicker="Insights" title="Ideas for founders who want *freedom.*" intro="How founder-led businesses use AI, systems and creative to grow — written from inside our client work." />
       <div className="wrap py-16 lg:py-20">
         {lead && (
           <Link href={`/blog/${lead.slug}`} className="group grid gap-6 lg:grid-cols-[1.2fr_1fr] items-end pb-16 border-b border-line">

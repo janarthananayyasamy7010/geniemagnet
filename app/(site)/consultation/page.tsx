@@ -24,7 +24,7 @@ export default async function Consultation() {
   const list = faqs.filter((f) => f.data.page !== 'home').map((f) => f.data);
   return (
     <>
-      <PageHero title={s.consultTitle} intro="A paid working session for founders, CEOs, coaches and consultants who want a clear, honest view of what AI can do for their business." crumbs={[{ href: '/', label: 'Home' }, { href: '/consultation', label: s.consultTitle }]} />
+      <PageHero kicker={`${s.consultFeeINR} · ${s.consultDuration}`} title={s.consultTitle} intro="A paid working session for founders, CEOs, coaches and consultants who want a clear, honest view of what AI can do for their business." crumbs={[{ href: '/', label: 'Home' }, { href: '/consultation', label: s.consultTitle }]} />
       <div className="wrap py-16 lg:py-24 grid gap-14 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
           <h2 className="h3">What you get</h2>
