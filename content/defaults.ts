@@ -79,6 +79,9 @@ export const defaultHome = {
 
   logosTitle: 'Trusted by founders and brands',
 
+  statementText: 'Most companies are capped at the owner’s calendar. Every lead, every approval and every follow-up runs through one person. We fix that in the right order — *audit, systems, then demand* — until the business runs without you.',
+  bigMarqueeRows: ['Audit, Automate, Amplify', 'AI, Authority, Ads'],
+
   pillarsTitle: 'We *specialise* in',
   pillars: [
     { icon: 'brain', title: 'AI consulting & automation', text: 'We audit your business and install AI assistants, CRM and workflows so the company runs on systems — not on you.', href: '/services/ai-consulting' },
@@ -142,7 +145,7 @@ export const defaultHome = {
   thesisTitle: 'Most companies are capped at the owner’s calendar.',
   thesisBody: '',
 
-  sectionOrder: ['logos', 'pillars', 'method', 'services', 'milestones', 'engine', 'difference', 'results', 'founder', 'consult', 'faq', 'journal', 'finalcta'],
+  sectionOrder: ['logos', 'statement', 'pillars', 'method', 'services', 'milestones', 'engine', 'bigmarquee', 'difference', 'results', 'founder', 'consult', 'faq', 'journal', 'finalcta'],
 
   seoTitle: 'Geniemagnet — AI Consulting, Automation & Growth for Coaches and Founders',
   seoDescription:

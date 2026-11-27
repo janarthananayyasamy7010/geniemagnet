@@ -13,9 +13,11 @@ export default function EngineLoop({ steps }: { steps: string[] }) {
         <circle r={R} fill="none" stroke="rgba(255,255,255,.14)" />
         <circle r={R} fill="none" stroke="url(#gl)" strokeWidth="1.5" strokeDasharray="2 10" strokeLinecap="round" />
         <circle r={R - 46} fill="none" stroke="rgba(255,255,255,.06)" />
+        <g data-spin="0.06" style={{ transformOrigin: "50% 50%", transformBox: "view-box" }}>
         <g className="orbit">
           <circle cx={0} cy={-R} r="6" fill="var(--gold)" />
           <circle cx={0} cy={-R} r="14" fill="var(--gold)" opacity=".18" />
+        </g>
         </g>
         {steps.map((_, i) => {
           const a = (i / n) * Math.PI * 2 - Math.PI / 2;

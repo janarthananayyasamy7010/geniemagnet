@@ -30,9 +30,9 @@ export default async function Services() {
               <h2 className="h3">{tier}</h2>
               <p className="mt-3 text-muted max-w-[28ch]">{blurb}</p>
             </div>
-            <div className="grid gap-5">
+            <div className="grid gap-5" data-stagger>
               {list.map((s) => (
-                <Link key={s.id} href={`/services/${s.slug}`} className={`group rounded-2xl bg-white border p-7 lg:p-9 transition-colors ${tier === 'Flagship' ? 'border-[color:var(--gold)]/50 hover:border-gold' : 'border-line hover:border-ink/40'}`}>
+                <Link key={s.id} data-tilt href={`/services/${s.slug}`} className={`group rounded-2xl bg-white border p-7 lg:p-9 transition-colors ${tier === 'Flagship' ? 'border-[color:var(--gold)]/50 hover:border-gold' : 'border-line hover:border-ink/40'}`}>
                   <div className="flex flex-wrap justify-between gap-3">
                     <h3 className="font-serif text-[1.75rem] leading-tight group-hover:text-blue transition-colors">{s.data.title}</h3>
                     <span className="text-sm text-muted">{s.data.priceNote}</span>

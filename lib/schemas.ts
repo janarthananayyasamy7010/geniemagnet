@@ -99,6 +99,9 @@ export const homeFields: Field[] = [
   ] },
   { name: 'proofPoints', label: 'Countries we serve (shown in the hero)', type: 'list', group: 'Hero' },
 
+  { name: 'statementText', label: 'Big statement (words light up as visitors scroll)', type: 'textarea', group: 'Statement', help: emph },
+  { name: 'bigMarqueeRows', label: 'Giant sliding words — one row per line, words separated by commas', type: 'list', group: 'Statement' },
+
   { name: 'logosTitle', label: 'Client logos title', type: 'text', group: 'Client logos', help: 'Add the logos themselves under Website → Client logos.' },
 
   { name: 'pillarsTitle', label: 'Title', type: 'text', group: 'We specialise in', help: emph },
@@ -153,7 +156,7 @@ export const homeFields: Field[] = [
   { name: 'finalCtaBody', label: 'Text', type: 'textarea', group: 'Closing call to action' },
 
   { name: 'sectionOrder', label: 'Section order (remove a line to hide it)', type: 'list', group: 'Layout',
-    help: 'Available: logos, pillars, method, services, milestones, engine, difference, results, msme, founder, consult, faq, journal, finalcta' },
+    help: 'Available: logos, statement, pillars, method, services, milestones, engine, bigmarquee, difference, results, msme, founder, consult, faq, journal, finalcta' },
 
   { name: 'seoTitle', label: 'SEO title', type: 'text', group: 'SEO' },
   { name: 'seoDescription', label: 'Meta description', type: 'textarea', group: 'SEO' },

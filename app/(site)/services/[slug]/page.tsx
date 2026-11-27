@@ -3,25 +3,35 @@ import { notFound } from 'next/navigation';
 import PageHero, { breadcrumbLd } from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
 import { getDoc } from '@/lib/store';
+import { services as seedServices } from '@/content/services';
 import { safeList, md, pageMeta, JsonLd, SITE_URL } from '@/lib/site';
 
 export const revalidate = 60;
 type P = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
-  return (await safeList('services')).map((s) => ({ slug: s.slug }));
+  const live = (await safeList('services')).map((s) => s.slug);
+  return Array.from(new Set([...live, ...seedServices.map((s) => s.slug)])).map((slug) => ({ slug }));
+}
+
+/** Database version first; the built-in starter content keeps core service pages (e.g. AI consulting) online if the database copy is missing. */
+async function load(slug: string) {
+  const d = await getDoc<any>('services', slug, { publicOnly: true }).catch(() => null);
+  if (d) return d;
+  const seed = seedServices.find((s) => s.slug === slug);
+  return seed ? { slug, data: seed, updated_at: '' } : null;
 }
 
 export async function generateMetadata({ params }: P) {
   const { slug } = await params;
-  const d = await getDoc('services', slug, { publicOnly: true }).catch(() => null);
+  const d = await load(slug);
   if (!d) return {};
   return pageMeta({ title: d.data.seoTitle || `${d.data.title} | Geniemagnet`, description: d.data.seoDescription || d.data.summary, path: `/services/${slug}` });
 }
 
 export default async function Service({ params }: P) {
   const { slug } = await params;
-  const d = await getDoc<any>('services', slug, { publicOnly: true }).catch(() => null);
+  const d = await load(slug);
   if (!d) notFound();
   const s = d.data;
   const others = (await safeList<any>('services')).filter((x) => x.slug !== slug).slice(0, 3);
@@ -35,8 +45,8 @@ export default async function Service({ params }: P) {
         </div>
       </PageHero>
       <div className="wrap py-16 lg:py-24 grid gap-14 lg:grid-cols-[1.4fr_0.8fr]">
-        <article className="prose max-w-[68ch]" dangerouslySetInnerHTML={{ __html: md(s.body) }} />
-        <aside className="lg:sticky lg:top-28 self-start grid gap-6">
+        <article data-reveal className="prose max-w-[68ch]" dangerouslySetInnerHTML={{ __html: md(s.body) }} />
+        <aside data-reveal="right" className="lg:sticky lg:top-28 self-start grid gap-6">
           <div className="rounded-2xl bg-white border border-line p-7">
             <p className="font-semibold">What is included</p>
             <ul className="mt-4 grid gap-2.5 text-[15px]">{(s.features || []).map((f: string) => <li key={f} className="flex gap-3"><span className="mt-[9px] size-1.5 rounded-full bg-gold shrink-0" />{f}</li>)}</ul>

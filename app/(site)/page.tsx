@@ -9,6 +9,10 @@ import Icon from '@/components/Icon';
 import CtaBand from '@/components/CtaBand';
 import Faq, { faqJsonLd } from '@/components/Faq';
 import EngineLoop from '@/components/EngineLoop';
+import SplitTitle from '@/components/SplitTitle';
+import WordsReveal from '@/components/WordsReveal';
+import BigMarquee from '@/components/BigMarquee';
+import MethodScroll from '@/components/MethodScroll';
 import { getHome, getSettings, getPosts, safeList, md, pageMeta, JsonLd, postDate } from '@/lib/site';
 
 export const revalidate = 60;
@@ -27,8 +31,8 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numer
 function Head({ title, intro, center }: { title: string; intro?: string; center?: boolean }) {
   return (
     <div className={`grid gap-5 ${center ? 'text-center justify-items-center' : 'lg:grid-cols-[1.1fr_1fr] lg:items-end'} mb-12 lg:mb-16`}>
-      <h2 className={`h2 ${center ? 'max-w-[20ch]' : 'max-w-[16ch]'}`}><Rich text={title} /></h2>
-      {intro && <p className={`lede ${center ? 'mx-auto' : ''}`}>{intro}</p>}
+      <h2 data-reveal className={`h2 ${center ? 'max-w-[20ch]' : 'max-w-[16ch]'}`}><Rich text={title} /></h2>
+      {intro && <p data-reveal style={{ ['--i' as any]: 1 }} className={`lede ${center ? 'mx-auto' : ''}`}>{intro}</p>}
     </div>
   );
 }
@@ -39,6 +43,13 @@ export default async function Home() {
   ]);
   const homeFaqs = faqs.filter((f) => f.data.page !== 'consultation').map((f) => f.data);
   const milestones = (h.milestones || []).filter((m) => m.value);
+  let order = h.sectionOrder.map((k) => k.trim());
+  if (!order.includes('statement') && !order.includes('bigmarquee')) {
+    order = [...order];
+    order.splice(Math.max(0, order.indexOf('pillars')), 0, 'statement');
+    const di = order.indexOf('difference');
+    order.splice(di < 0 ? order.length : di, 0, 'bigmarquee');
+  }
 
   const sections: Record<string, React.ReactNode> = {
     logos: logos.length ? (
@@ -59,9 +70,9 @@ export default async function Home() {
       <section key="pillars" className="section">
         <div className="wrap">
           <Head title={h.pillarsTitle} center />
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3" data-stagger="scale">
             {h.pillars.map((p, i) => (
-              <Link key={p.title} href={p.href || '/services'} className={`card-lift group relative rounded-[28px] p-8 lg:p-10 overflow-hidden ${i === 0 ? 'night on-dark' : 'bg-mist'}`}>
+              <Link key={p.title} data-tilt href={p.href || '/services'} className={`group relative rounded-[28px] p-8 lg:p-10 overflow-hidden ${i === 0 ? 'night on-dark' : 'bg-mist'}`}>
                 {i === 0 && <div className="absolute inset-0 night-glow opacity-80" />}
                 <div className="relative">
                   <span className={`size-14 rounded-2xl grid place-items-center ${i === 0 ? 'bg-white/10 text-[color:var(--gold)]' : 'bg-white text-blue'}`}><Icon name={p.icon} className="size-7" /></span>
@@ -76,35 +87,27 @@ export default async function Home() {
       </section>
     ),
 
-    method: (
-      <section key="method" className="night on-dark relative overflow-hidden section">
-        <div className="absolute inset-0 grid-lines" />
-        <div className="relative wrap">
-          <Head title={h.methodTitle} intro={h.methodIntro} />
-          <ol className="grid gap-4 md:grid-cols-5">
-            {h.methodSteps.map((st, i) => (
-              <li key={st.title} className="relative rounded-3xl border border-white/12 bg-white/[.04] p-6 lg:p-7 backdrop-blur">
-                <span className="font-serif text-5xl text-transparent" style={{ WebkitTextStroke: '1.5px color-mix(in oklab, var(--gold) 80%, white)' }}>{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="h3 mt-6">{st.title}</h3>
-                <p className="mt-3 text-[15px] text-white/65 leading-relaxed">{st.text}</p>
-                {i < h.methodSteps.length - 1 && <span className="hidden md:block absolute top-12 -right-3 text-[color:var(--gold)] z-10"><Icon name="arrow" className="size-5" /></span>}
-              </li>
-            ))}
-          </ol>
-          <div className="mt-12"><Link href="/consultation" className="btn btn-gold">Start with the audit</Link></div>
+    method: <MethodScroll key="method" title={<Rich text={h.methodTitle} />} intro={h.methodIntro} steps={h.methodSteps} />,
+
+    statement: h.statementText ? (
+      <section key="statement" className="section">
+        <div className="wrap">
+          <WordsReveal text={h.statementText} className="display text-[clamp(1.9rem,4.4vw,3.9rem)] leading-[1.08] max-w-[22ch]" />
         </div>
       </section>
-    ),
+    ) : null,
+
+    bigmarquee: (h.bigMarqueeRows || []).length ? <BigMarquee key="bigmarquee" rows={h.bigMarqueeRows.map((r) => r.split(',').map((w) => w.trim()).filter(Boolean))} /> : null,
 
     services: (
       <section key="services" className="section">
         <div className="wrap">
           <Head title={h.servicesTitle} intro={h.servicesIntro} />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-stagger>
             {services.map((d) => {
               const flag = d.data.tier === 'Flagship';
               return (
-                <Link key={d.id} href={`/services/${d.slug}`} className={`card-lift group rounded-[24px] bg-white p-7 lg:p-8 border ${flag ? 'border-[color:var(--gold)]/60' : 'border-line'} flex flex-col`}>
+                <Link key={d.id} data-tilt href={`/services/${d.slug}`} className={`group rounded-[24px] bg-white p-7 lg:p-8 border ${flag ? 'border-[color:var(--gold)]/60' : 'border-line'} flex flex-col`}>
                   <div className="flex items-start justify-between gap-4">
                     <span className="size-12 rounded-xl grid place-items-center bg-mist text-blue"><Icon name={serviceIcon[d.slug] || 'bolt'} /></span>
                     <span className={`text-[11px] font-extrabold uppercase tracking-[.14em] ${flag ? 'text-gold' : 'text-muted'}`}>{d.data.tier}</span>
@@ -124,7 +127,7 @@ export default async function Home() {
       <section key="milestones" className="section bg-mist">
         <div className="wrap">
           <Head title={h.milestonesTitle} center />
-          <div className={`grid gap-5 sm:grid-cols-2 ${milestones.length >= 3 ? 'lg:grid-cols-3' : ''}`}>
+          <div className={`grid gap-5 sm:grid-cols-2 ${milestones.length >= 3 ? 'lg:grid-cols-3' : ''}`} data-stagger="scale">
             {milestones.map((m) => (
               <div key={m.label} className="rounded-[24px] bg-white p-8 lg:p-10 text-center">
                 <p className="display text-[clamp(3rem,6vw,4.6rem)] text-blue"><CountUp value={m.value} /></p>
@@ -142,21 +145,21 @@ export default async function Home() {
         <div className="relative wrap">
           <div className="grid gap-14 lg:grid-cols-[1fr_1fr] items-center">
             <div>
-              <h2 className="h2 max-w-[15ch]"><Rich text={h.engineTitle} /></h2>
-              <p className="mt-6 text-white/70 text-lg leading-relaxed max-w-[36em]">{h.engineBody}</p>
+              <h2 data-reveal className="h2 max-w-[15ch]"><Rich text={h.engineTitle} /></h2>
+              <p data-reveal className="mt-6 text-white/70 text-lg leading-relaxed max-w-[36em]">{h.engineBody}</p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <Link href="/services/meta-ads-creative-production" className="btn btn-gold">How we run Meta ads</Link>
+                <Link href="/services/meta-ads-creative-production" data-magnetic className="btn btn-gold">How we run Meta ads</Link>
                 {s.instagram && <a href={s.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-light">Follow @{s.instagramHandle}</a>}
               </div>
             </div>
-            <EngineLoop steps={h.engineSteps} />
+            <div data-reveal="scale"><EngineLoop steps={h.engineSteps} /></div>
           </div>
           <div className="mt-20">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
-              <h3 className="h2 !text-[clamp(1.8rem,3.4vw,2.6rem)]"><Rich text={h.reelsTitle} /></h3>
+              <h3 data-reveal className="h2 !text-[clamp(1.8rem,3.4vw,2.6rem)]"><Rich text={h.reelsTitle} /></h3>
               <p className="text-white/60 max-w-md">{h.reelsIntro}</p>
             </div>
-            <Reels handle={s.instagramHandle} profileUrl={s.instagram} pinned={reels.map((r) => r.data.url).filter(Boolean)} />
+            <div data-reveal><Reels handle={s.instagramHandle} profileUrl={s.instagram} pinned={reels.map((r) => r.data.url).filter(Boolean)} /></div>
           </div>
         </div>
       </section>
@@ -166,10 +169,10 @@ export default async function Home() {
       <section key="difference" className="section">
         <div className="wrap">
           <Head title={h.differenceTitle} center />
-          <div className="grid gap-px bg-line rounded-[28px] overflow-hidden border border-line sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-px bg-line rounded-[28px] overflow-hidden border border-line sm:grid-cols-2 lg:grid-cols-3" data-stagger>
             {h.differences.map((d) => (
-              <div key={d.title} className="bg-white p-8 lg:p-10">
-                <span className="text-gold"><Icon name={d.icon} className="size-8" /></span>
+              <div key={d.title} className="group bg-white p-8 lg:p-10 hover:bg-mist transition-colors">
+                <span className="inline-grid size-14 place-items-center rounded-2xl bg-[color:var(--gold)]/10 text-gold transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110"><Icon name={d.icon} className="size-7" /></span>
                 <h3 className="h3 mt-6">{d.title}</h3>
                 <p className="mt-3 text-muted leading-relaxed">{d.text}</p>
               </div>
@@ -192,7 +195,7 @@ export default async function Home() {
             )}
           </div>
           {testimonials.length > 0 && (
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-stagger>
               {testimonials.slice(0, 6).map((t) => (
                 <figure key={t.id} className="rounded-[24px] bg-white p-8 flex flex-col">
                   <span className="font-[family-name:var(--italic)] text-6xl leading-none text-gold">“</span>
@@ -242,18 +245,18 @@ export default async function Home() {
     founder: (
       <section key="founder" className="section">
         <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr] items-center">
-          <div className="relative aspect-[4/5] rounded-[32px] overflow-hidden night">
+          <div data-reveal="left" className="relative aspect-[4/5] rounded-[32px] overflow-hidden night">
             {s.founderPhoto ? (
               <Image src={s.founderPhoto} alt={s.founder} fill className="object-cover" sizes="(min-width:1024px) 40vw, 100vw" />
             ) : (
               <>
                 <div className="absolute inset-0 night-glow" />
-                <div className="absolute inset-0 grid place-items-center"><GenieMark size={260} className="drop-shadow-[0_30px_60px_rgba(3,159,255,.5)]" /></div>
+                <div className="absolute inset-0 grid place-items-center"><GenieMark size={260} className="floaty drop-shadow-[0_30px_60px_rgba(3,159,255,.5)]" /></div>
               </>
             )}
             <div className="absolute left-5 bottom-5 rounded-full bg-white/90 backdrop-blur px-4 py-2 text-sm font-bold text-ink">{s.founder}, Founder</div>
           </div>
-          <div>
+          <div data-reveal="right">
             <p className="kicker">Meet the founder</p>
             <h2 className="h2 mt-5 !text-[clamp(1.9rem,3.6vw,3rem)]"><Rich text={h.founderTitle} /></h2>
             <div className="prose mt-8" dangerouslySetInnerHTML={{ __html: md(h.founderBody) }} />
@@ -269,19 +272,19 @@ export default async function Home() {
         <div className="absolute inset-x-0 top-0 goldline" />
         <div className="relative wrap section grid gap-12 lg:grid-cols-[1.3fr_1fr] items-center">
           <div>
-            <h2 className="h2 max-w-[16ch]"><Rich text={h.consultHeadline} /></h2>
+            <h2 data-reveal className="h2 max-w-[16ch]"><Rich text={h.consultHeadline} /></h2>
             <p className="mt-6 text-white/70 text-lg leading-relaxed max-w-[36em]">{h.consultBody}</p>
           </div>
-          <div className="rounded-[28px] p-[1.5px]" style={{ background: 'linear-gradient(135deg, var(--gold), transparent 45%, color-mix(in oklab, var(--gold) 60%, transparent))' }}>
+          <div data-reveal="scale" className="rounded-[28px] p-[1.5px]" style={{ background: 'linear-gradient(135deg, var(--gold), transparent 45%, color-mix(in oklab, var(--gold) 60%, transparent))' }}>
             <div className="rounded-[27px] bg-night p-8 lg:p-10">
               <p className="font-serif text-2xl">{s.consultTitle}</p>
               <p className="mt-2 text-white/60">{s.consultDuration}</p>
               <div className="mt-8 flex items-baseline gap-4 flex-wrap">
-                <span className="display text-6xl text-[color:var(--gold-soft)]">{s.consultFeeINR}</span>
+                <span className="display text-6xl shimmer-text">{s.consultFeeINR}</span>
                 {s.consultFeeUSD && <span className="text-white/60">or {s.consultFeeUSD} outside India</span>}
               </div>
               {s.consultCredit && <p className="mt-4 text-sm text-white/60">{s.consultCredit}</p>}
-              <Link href="/consultation" className="btn btn-gold w-full mt-8">Book your session</Link>
+              <Link href="/consultation" data-magnetic className="btn btn-gold w-full mt-8">Book your session</Link>
             </div>
           </div>
         </div>
@@ -295,7 +298,7 @@ export default async function Home() {
             <h2 className="h2"><Rich text={h.faqTitle} /></h2>
             <p className="mt-5 text-muted">Still unsure? <Link href="/contact" className="link font-semibold">Talk to our team</Link>.</p>
           </div>
-          <Faq items={homeFaqs} />
+          <div data-reveal><Faq items={homeFaqs} /></div>
         </div>
         <JsonLd data={faqJsonLd(homeFaqs)} />
       </section>
@@ -308,9 +311,9 @@ export default async function Home() {
             <h2 className="h2"><Rich text={h.journalTitle} /></h2>
             <Link href="/blog" className="btn btn-line">All articles</Link>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3" data-stagger>
             {posts.slice(0, 3).map((p) => (
-              <Link key={p.id} href={`/blog/${p.slug}`} className="card-lift group rounded-[24px] bg-white overflow-hidden flex flex-col">
+              <Link key={p.id} data-tilt href={`/blog/${p.slug}`} className="group rounded-[24px] bg-white overflow-hidden flex flex-col">
                 <div className="relative aspect-[16/10] night overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {p.data.cover ? <img src={p.data.cover} alt="" className="absolute inset-0 size-full object-cover" /> : <><div className="absolute inset-0 night-glow" /><GenieMark size={90} className="absolute right-5 bottom-4 opacity-60" /><span className="absolute left-6 top-6 text-[11px] font-extrabold uppercase tracking-[.14em] text-[color:var(--gold)]">{(p.data.tags || [])[0] || 'Insight'}</span></>}
@@ -333,16 +336,16 @@ export default async function Home() {
     <>
       {/* ───── Hero ───── */}
       <section className="night on-dark relative overflow-hidden">
-        <div className="absolute inset-0 night-glow" />
+        <div data-parallax="0.25" className="absolute inset-0 night-glow" />
         <div className="absolute inset-0 grid-lines" />
         <div className="relative wrap grid lg:grid-cols-[1.1fr_1fr] items-center lg:min-h-[calc(100svh-150px)] pt-4 pb-10 lg:py-0">
           <div className="order-2 lg:order-1 relative z-10">
             {h.heroKicker && <p className="rise kicker">{h.heroKicker}</p>}
-            <h1 className="rise display mt-6 text-[clamp(2.6rem,6.4vw,5.6rem)] max-w-[13ch]" style={{ animationDelay: '.08s' }}><Rich text={h.heroTitle} /></h1>
+            <h1 className="display mt-6 text-[clamp(2.6rem,6.4vw,5.6rem)] max-w-[13ch]"><SplitTitle text={h.heroTitle} delay={0.15} /></h1>
             <p className="rise lede mt-7" style={{ animationDelay: '.18s' }}>{h.heroSubtitle}</p>
             <div className="rise mt-10 flex flex-wrap gap-3" style={{ animationDelay: '.3s' }}>
-              <Link href={h.heroPrimaryHref} className="btn btn-gold">{h.heroPrimaryCta}</Link>
-              <Link href={h.heroSecondaryHref} className="btn btn-ghost-light">{h.heroSecondaryCta}</Link>
+              <Link href={h.heroPrimaryHref} data-magnetic className="btn btn-gold">{h.heroPrimaryCta}</Link>
+              <Link href={h.heroSecondaryHref} data-magnetic className="btn btn-ghost-light">{h.heroSecondaryCta}</Link>
             </div>
             {h.proofPoints?.length > 0 && (
               <p className="rise mt-10 text-sm text-white/55" style={{ animationDelay: '.42s' }}>
@@ -350,13 +353,13 @@ export default async function Home() {
               </p>
             )}
           </div>
-          <div className="order-1 lg:order-2 relative h-[360px] sm:h-[460px] lg:h-[700px] -mx-5 lg:mx-0 lg:-mr-16">
+          <div data-fadeout className="order-1 lg:order-2 relative h-[360px] sm:h-[460px] lg:h-[700px] -mx-5 lg:mx-0 lg:-mr-16 will-change-transform">
             <HeroVisual gold={s.colorGold} blue={s.colorBlue} results={h.heroResults || []} />
           </div>
         </div>
         {h.stats?.length > 0 && (
           <div className="relative wrap pb-14 lg:pb-16">
-            <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-[24px] overflow-hidden bg-white/10 border border-white/10">
+            <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-[24px] overflow-hidden bg-white/10 border border-white/10" data-stagger>
               {h.stats.map((st) => (
                 <div key={st.label} className="bg-night/80 backdrop-blur px-6 py-7 lg:px-8">
                   <dt className="sr-only">{st.label}</dt>
@@ -380,7 +383,7 @@ export default async function Home() {
         </div>
       </div>
 
-      {h.sectionOrder.map((k) => sections[k.trim()] ?? null)}
+      {order.map((k) => sections[k] ?? null)}
     </>
   );
 }

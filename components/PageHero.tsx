@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import GenieMark from './GenieMark';
-import Rich from './Rich';
+import SplitTitle from './SplitTitle';
 
 export default function PageHero({ title, intro, crumbs, children, kicker }: { title: string; intro?: string; crumbs?: { href: string; label: string }[]; children?: React.ReactNode; kicker?: string }) {
   return (
     <section className="night on-dark relative overflow-hidden">
       <div className="absolute inset-0 night-glow" />
       <div className="absolute inset-0 grid-lines" />
-      <GenieMark size={420} className="hidden md:block absolute right-[3%] -bottom-10 opacity-[0.18] pointer-events-none" />
+      <div data-parallax="-0.25" className="hidden md:block absolute right-[3%] -bottom-10 pointer-events-none"><GenieMark size={420} className="opacity-[0.18] floaty" /></div>
       <div className="relative wrap pt-12 pb-16 lg:pt-16 lg:pb-24">
         {crumbs && (
           <nav aria-label="Breadcrumb" className="text-sm text-white/55 mb-8 flex flex-wrap gap-2">
@@ -20,8 +20,8 @@ export default function PageHero({ title, intro, crumbs, children, kicker }: { t
           </nav>
         )}
         {kicker && <p className="kicker mb-5">{kicker}</p>}
-        <h1 className="h1 max-w-[18ch]"><Rich text={title} /></h1>
-        {intro && <p className="lede mt-7">{intro}</p>}
+        <h1 className="h1 max-w-[18ch]"><SplitTitle text={title} /></h1>
+        {intro && <p className="lede mt-7 rise" style={{ animationDelay: '.35s' }}>{intro}</p>}
         {children}
       </div>
     </section>
