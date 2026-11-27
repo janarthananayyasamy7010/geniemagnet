@@ -36,7 +36,11 @@ export default function EngineLoop({ steps }: { steps: string[] }) {
         })}
       </ol>
       <div className="absolute inset-0 grid place-items-center text-center pointer-events-none">
-        <p className="text-sm text-white/55 max-w-[11em] leading-snug">Every cycle makes the next creative sharper</p>
+        <div className="grid justify-items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/mark.png" alt="" className="w-14 opacity-90" />
+          <p className="text-sm text-white/55 max-w-[11em] leading-snug">Every cycle makes the next creative sharper</p>
+        </div>
       </div>
     </div>
   );

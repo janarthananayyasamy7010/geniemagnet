@@ -7,12 +7,13 @@ const MagnetField = dynamic(() => import('./MagnetField'), { ssr: false, loading
 function Fallback() {
   return (
     <div className="absolute inset-0 grid place-items-center" aria-hidden>
-      <div className="size-[46%] rounded-full" style={{ background: 'radial-gradient(circle at 35% 30%, white, var(--blue) 45%, color-mix(in oklab, var(--blue) 50%, var(--ink)) 100%)', boxShadow: '0 0 0 1px var(--gold), 0 40px 80px -30px var(--blue)' }} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/mark.png" alt="" className="w-[42%] max-w-[260px] drop-shadow-[0_30px_40px_rgba(3,159,255,.35)]" />
     </div>
   );
 }
 
-export default function HeroVisual({ gold, blue }: { gold: string; blue: string }) {
+export default function HeroVisual({ gold, blue, results = [] }: { gold: string; blue: string; results?: string[] }) {
   const [webgl, setWebgl] = useState<boolean | null>(null);
   useEffect(() => {
     try {
@@ -24,7 +25,7 @@ export default function HeroVisual({ gold, blue }: { gold: string; blue: string 
   }, []);
   return (
     <div className="absolute inset-0" aria-hidden>
-      {webgl === false ? <Fallback /> : webgl ? <MagnetField gold={gold} blue={blue} /> : null}
+      {webgl === false ? <Fallback /> : webgl ? <MagnetField gold={gold} blue={blue} results={results} /> : null}
     </div>
   );
 }

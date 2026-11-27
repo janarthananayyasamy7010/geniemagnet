@@ -58,6 +58,7 @@ export const settingsFields: Field[] = [
   { name: 'hours', label: 'Working hours', type: 'text', group: 'Contact' },
 
   { name: 'instagram', label: 'Instagram URL', type: 'url', group: 'Social' },
+  { name: 'instagramHandle', label: 'Instagram username (for reels)', type: 'text', group: 'Social', help: 'Reels are fetched automatically from this account once META_ACCESS_TOKEN and META_IG_USER_ID are set.' },
   { name: 'facebook', label: 'Facebook URL', type: 'url', group: 'Social' },
   { name: 'linkedin', label: 'LinkedIn URL', type: 'url', group: 'Social' },
   { name: 'youtube', label: 'YouTube URL', type: 'url', group: 'Social' },
@@ -85,6 +86,7 @@ export const homeFields: Field[] = [
   { name: 'heroPrimaryHref', label: 'Main button link', type: 'text', group: 'Hero' },
   { name: 'heroSecondaryCta', label: 'Second button text', type: 'text', group: 'Hero' },
   { name: 'heroSecondaryHref', label: 'Second button link', type: 'text', group: 'Hero' },
+  { name: 'heroResults', label: 'Results floating around the 3D genie', type: 'list', group: 'Hero', help: 'Short phrases (under 32 characters). Up to 6 show on desktop, 4 on phones. Real client numbers work best, e.g. “3× leads in 60 days”.' },
   { name: 'proofPoints', label: 'Proof points under the hero', type: 'list', group: 'Hero' },
 
   { name: 'thesisTitle', label: 'Title', type: 'text', group: 'Positioning' },
@@ -158,7 +160,7 @@ export const collections: CollectionDef[] = [
   },
   {
     key: 'reels', label: 'Instagram reels', singular: 'reel', titleField: 'title', hasStatus: true,
-    description: 'Paste the link of any public Instagram post or reel. It plays live on the website.',
+    description: 'Reels load automatically from your Instagram once Meta is connected. Add links here to pin specific reels, or to show reels before Meta is connected.',
     fields: [
       { name: 'title', label: 'Internal name', type: 'text' },
       { name: 'url', label: 'Instagram post / reel URL', type: 'url', placeholder: 'https://www.instagram.com/reel/...' },

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import PageHero from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
-import InstagramEmbeds from '@/components/InstagramEmbed';
+import Reels from '@/components/Reels';
 import { safeList, getSettings, pageMeta } from '@/lib/site';
 
 export const revalidate = 60;
@@ -10,7 +10,7 @@ export const metadata = pageMeta({ title: 'Our Work — Case Studies, Creatives 
 
 export default async function Work() {
   const [cases, reels, testimonials, s] = await Promise.all([safeList<any>('cases'), safeList<any>('reels'), safeList<any>('testimonials'), getSettings()]);
-  const empty = !cases.length && !reels.length && !testimonials.length;
+  const empty = !cases.length && !testimonials.length;
   return (
     <>
       <PageHero title="Work that moved the numbers." intro="Selected engagements, creatives and words from the founders we work with." />
@@ -30,12 +30,10 @@ export default async function Work() {
           ))}
         </section>
       )}
-      {reels.length > 0 && (
-        <section className="wrap section">
-          <h2 className="h2 mb-10">Creatives from our camera</h2>
-          <InstagramEmbeds urls={reels.map((r) => r.data.url)} />
-        </section>
-      )}
+      <section className="wrap section">
+        <h2 className="h2 mb-10">Creatives from our camera</h2>
+        <Reels handle={s.instagramHandle} profileUrl={s.instagram} pinned={reels.map((r) => r.data.url).filter(Boolean)} />
+      </section>
       {testimonials.length > 0 && (
         <section className="wrap section grid gap-12 lg:grid-cols-2">
           {testimonials.map((t) => (
@@ -45,7 +43,7 @@ export default async function Work() {
       )}
       {empty && (
         <section className="wrap section max-w-[60ch]">
-          <p className="text-lg">Case studies are being written up with our clients’ permission. In the meantime, see our latest creatives{s.instagram ? <> on <a href={s.instagram} className="link" target="_blank" rel="noopener noreferrer">Instagram</a></> : null}, or <Link href="/contact" className="link">ask us</Link> for references in your industry.</p>
+          <p className="text-lg">Case studies are being written up with our clients’ permission. In the meantime, watch our latest creatives above, or <Link href="/contact" className="link">ask us</Link> for references in your industry.</p>
         </section>
       )}
       <CtaBand />

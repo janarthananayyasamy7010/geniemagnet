@@ -23,7 +23,7 @@ export default async function About() {
       <PageHero title="We build businesses that do not depend on their founders." intro={`${s.brandName} started in ${s.city} in ${s.foundedYear} as a digital branding and video production studio. Today we are an AI consulting and growth firm serving coaches, consultants, CEOs and established brands in India and abroad.`} />
       <section className="wrap section grid gap-12 lg:grid-cols-[0.8fr_1.2fr] items-start">
         <div className="relative aspect-[4/5] rounded-[28px] overflow-hidden bg-white border border-line">
-          {s.founderPhoto ? <Image src={s.founderPhoto} alt={s.founder} fill className="object-cover" sizes="40vw" /> : <div className="absolute inset-0 grid place-items-center"><Image src="/mark.png" alt="" width={220} height={220} /></div>}
+          {s.founderPhoto ? <Image src={s.founderPhoto} alt={s.founder} fill className="object-cover" sizes="40vw" /> : <div className="absolute inset-0 grid place-items-center" style={{ background: 'radial-gradient(circle at 50% 45%, var(--blue-soft), white 70%)' }}><Image src="/mark.png" alt="" width={240} height={240} /></div>}
         </div>
         <div>
           <h2 className="h2">{h.founderTitle}</h2>

@@ -43,15 +43,15 @@ Open **https://geniemagnet.com/admin** and sign in with `ADMIN_PASSWORD`.
 ## 2. Before you announce the site — fill these in the dashboard
 
 **Dashboard → Brand, contact & payments**
-- Phone, WhatsApp number (turns on the floating WhatsApp button), email
+- Already filled in: office phone +91 98942 63690 (also used for the WhatsApp button), support@geniemagnet.com, Instagram @genie.magnet
 - Instagram, Facebook, LinkedIn, YouTube, Justdial links
-- **AI Audit Session fee** — currently a placeholder of ₹15,000 / $299. Change it to your real price.
+- **AI Audit Session fee** — ₹15,000 for India. The international price ($299) is a placeholder; change it if needed.
 - **Razorpay payment link** (Razorpay → Payment Links / Payment Pages) and **Stripe or PayPal link** for international clients
 - Booking calendar link (Calendly / Cal.com)
 - Google Analytics 4 ID, Meta Pixel ID, Search Console verification code
 - Founder photo
 
-**Dashboard → Instagram reels** — paste links to your best public reels. They play live on the homepage and the Work page.
+**Instagram reels** load automatically from **@genie.magnet** on the homepage and Work page as soon as Meta is connected (section 4) — newest first, refreshed every hour, playing right on the site. Until then visitors see a link to your profile. To pin specific reels, add their links in Dashboard → Instagram reels.
 
 **Dashboard → Case studies / Testimonials** — add real client results (with permission). These sections stay hidden until you add something.
 
@@ -84,6 +84,8 @@ Get an API key at **console.anthropic.com** → add `ANTHROPIC_API_KEY` in Verce
 3. In the **Graph API Explorer**, generate a token with `instagram_basic`, `instagram_content_publish`, `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, then exchange it for a **long-lived Page access token**.
 4. Find your Page ID and Instagram Business Account ID (`GET /me/accounts`, then `GET /{page-id}?fields=instagram_business_account`).
 5. Add `META_ACCESS_TOKEN`, `META_FB_PAGE_ID`, `META_IG_USER_ID` in Vercel → redeploy.
+
+The same connection powers the automatic reels feed on the website.
 
 Instagram needs a public image or video URL — upload media in the post editor and it is hosted for you. LinkedIn and YouTube stay manual (copy the caption).
 
@@ -127,7 +129,7 @@ Without Supabase variables, content is stored in `.data/db.json` (local testing 
 app/(site)/        public website
 app/admin/         dashboard
 app/api/           leads, admin CRUD, uploads, AI, Meta publishing, cron
-components/        site + admin UI (MagnetField.tsx is the 3D hero)
+components/        site + admin UI (MagnetField.tsx is the 3D genie hero; genieShape.ts is the traced logo)
 content/           starter content that seeds the database
 lib/store.ts       storage (Supabase or local JSON)
 lib/seo.ts         SEO analyser used by the blog editor

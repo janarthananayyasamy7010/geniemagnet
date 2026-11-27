@@ -15,9 +15,9 @@ export const defaultSettings = {
   colorInk: '#0B1B2E',
   colorPaper: '#F7F8FA',
 
-  email: 'hello@geniemagnet.com',
-  phone: '',
-  whatsapp: '',
+  email: 'support@geniemagnet.com',
+  phone: '+91 98942 63690',
+  whatsapp: '919894263690',
   addressLine: '2nd Floor, 92/2, Ramakrishna Nagar, Aapakudal',
   city: 'Erode',
   region: 'Tamil Nadu',
@@ -26,7 +26,8 @@ export const defaultSettings = {
   mapsUrl: 'https://maps.google.com/?q=Geniemagnet+Erode',
   hours: 'Mon–Sat, 10:00–19:00 IST',
 
-  instagram: '',
+  instagram: 'https://www.instagram.com/genie.magnet/',
+  instagramHandle: 'genie.magnet',
   facebook: '',
   linkedin: '',
   youtube: '',
@@ -56,6 +57,14 @@ export const defaultHome = {
   heroPrimaryHref: '/consultation',
   heroSecondaryCta: 'See what we build',
   heroSecondaryHref: '/services',
+  heroResults: [
+    'Leads answered in seconds',
+    'Follow-ups on autopilot',
+    'Ads that keep compounding',
+    'Owner-independent operations',
+    'Every number on one dashboard',
+    'Content shot in-house',
+  ],
   proofPoints: [
     'Building brands from Erode since 2018',
     'In-house video and creative team',
@@ -86,7 +95,7 @@ export const defaultHome = {
   engineSteps: ['Shoot', 'Post', 'Launch', 'Learn', 'Reshoot'],
 
   reelsTitle: 'Straight from our camera',
-  reelsIntro: 'Recent work from our Instagram — the same creative that powers our clients’ campaigns.',
+  reelsIntro: 'The latest reels from @genie.magnet — the same creative that powers our clients’ campaigns.',
 
   msmeTitle: 'Our mission starts with MSMEs',
   msmeBody:

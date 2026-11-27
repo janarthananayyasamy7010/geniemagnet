@@ -17,7 +17,7 @@ function Login() {
   return (
     <main className="min-h-screen grid place-items-center p-6">
       <form onSubmit={submit} className="w-full max-w-sm bg-white rounded-3xl p-8 shadow-[0_30px_60px_-30px_rgba(11,27,46,.35)] border border-line">
-        <Image src="/logo-sm.png" alt="Geniemagnet" width={150} height={64} className="h-12 w-auto" />
+        <Image src="/mark.png" alt="Geniemagnet" width={64} height={64} className="size-16" />
         <h1 className="font-serif text-3xl mt-8">Dashboard</h1>
         <p className="text-sm text-muted mt-2">Sign in to edit the website, blog and social calendar.</p>
         <label htmlFor="pw" className="block text-sm font-semibold mt-8 mb-2">Password</label>

@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import HeroVisual from '@/components/HeroVisual';
-import InstagramEmbeds from '@/components/InstagramEmbed';
+import Reels from '@/components/Reels';
+import GenieMark from '@/components/GenieMark';
 import Faq, { faqJsonLd } from '@/components/Faq';
 import EngineLoop from '@/components/EngineLoop';
 import { getHome, getSettings, getPosts, safeList, md, pageMeta, JsonLd, postDate } from '@/lib/site';
@@ -119,21 +120,20 @@ export default async function Home() {
       </section>
     ),
 
-    reels:
-      reels.length > 0 ? (
-        <section key="reels" className="section">
-          <div className="wrap">
-            <div className="grid gap-6 lg:grid-cols-[1fr_1fr] items-end mb-12">
-              <h2 className="h2">{h.reelsTitle}</h2>
-              <div>
-                <p className="lede">{h.reelsIntro}</p>
-                {s.instagram && <a href={s.instagram} target="_blank" rel="noopener noreferrer" className="link inline-block mt-4 font-semibold">Follow on Instagram</a>}
-              </div>
+    reels: (
+      <section key="reels" className="section">
+        <div className="wrap">
+          <div className="grid gap-6 lg:grid-cols-[1fr_1fr] items-end mb-12">
+            <h2 className="h2">{h.reelsTitle}</h2>
+            <div>
+              <p className="lede">{h.reelsIntro}</p>
+              {s.instagram && <a href={s.instagram} target="_blank" rel="noopener noreferrer" className="link inline-block mt-4 font-semibold">Follow @{s.instagramHandle || 'genie.magnet'}</a>}
             </div>
-            <InstagramEmbeds urls={reels.map((r) => r.data.url).filter(Boolean)} />
           </div>
-        </section>
-      ) : null,
+          <Reels handle={s.instagramHandle} profileUrl={s.instagram} pinned={reels.map((r) => r.data.url).filter(Boolean)} />
+        </div>
+      </section>
+    ),
 
     results:
       cases.length + testimonials.length > 0 ? (
@@ -188,7 +188,7 @@ export default async function Home() {
             {s.founderPhoto ? (
               <Image src={s.founderPhoto} alt={s.founder} fill className="object-cover" sizes="(min-width:1024px) 40vw, 100vw" />
             ) : (
-              <div className="absolute inset-0 grid place-items-center"><Image src="/mark.png" alt="" width={220} height={220} className="opacity-90" /></div>
+              <div className="absolute inset-0 grid place-items-center" style={{ background: 'radial-gradient(circle at 50% 45%, var(--blue-soft), white 70%)' }}><GenieMark size={240} /></div>
             )}
             <div className="absolute inset-x-0 bottom-0 goldline" />
           </div>
@@ -204,6 +204,7 @@ export default async function Home() {
     consult: (
       <section key="consult" className="relative bg-ink text-white overflow-hidden">
         <div className="absolute inset-x-0 top-0 goldline" />
+        <GenieMark size={520} light className="absolute -left-24 -bottom-24 opacity-[0.04] pointer-events-none" />
         <div className="wrap section grid gap-12 lg:grid-cols-[1.3fr_1fr] items-center">
           <div>
             <h2 className="h2 max-w-[16ch]">{h.consultHeadline}</h2>
@@ -271,7 +272,7 @@ export default async function Home() {
             </div>
           </div>
           <div className="order-1 lg:order-2 relative h-[340px] sm:h-[440px] lg:h-[680px] -mx-5 lg:mx-0 lg:-mr-16">
-            <HeroVisual gold={s.colorGold} blue={s.colorBlue} />
+            <HeroVisual gold={s.colorGold} blue={s.colorBlue} results={h.heroResults || []} />
           </div>
         </div>
         <div className="wrap pb-10">
