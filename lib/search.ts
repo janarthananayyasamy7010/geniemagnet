@@ -28,7 +28,7 @@ const SYN: Record<string, string> = {
 };
 
 const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
-const tokens = (q: string) => norm(q).split(' ').filter((t) => t.length > 1 && !['the', 'and', 'for', 'in', 'of', 'to', 'a', 'my', 'me', 'how', 'what', 'is', 'with', 'agency', 'company', 'best', 'near'].includes(t)).map((t) => SYN[t] || t);
+const tokens = (q: string) => norm(q).split(' ').filter((t) => t.length > 1 && !['the', 'and', 'for', 'in', 'of', 'to', 'a', 'my', 'me', 'how', 'what', 'is', 'with', 'agency', 'company', 'best', 'near', 'us', 'page', 'html', 'index', 'www', 'com'].includes(t)).map((t) => SYN[t] || t);
 
 let cache: { at: number; docs: (Hit & { words: string })[] } | null = null;
 async function index() {
@@ -52,15 +52,15 @@ export async function search(q: string, limit = 8): Promise<Hit[]> {
     .map((d) => {
       const w = norm(d.words.replace(/-/g, ' '));
       const title = norm(d.title);
-      let score = 0;
+      let score = 0, titleHit = false;
       for (const t of ts) {
-        if (title.includes(t)) score += 3;
+        if (title.includes(t)) { score += 3; titleHit = true; }
         else if (w.includes(t)) score += 2;
         else if (t.length > 4 && w.includes(t.slice(0, -1))) score += 1; // plural / partial
       }
       if (ts.every((t) => w.includes(t) || title.includes(t))) score += 2;
       if (d.type === 'Policy' && !ts.some((t) => ['refund', 'cancellation', 'privacy', 'terms', 'shipping', 'delivery', 'policy', 'legal'].includes(t))) score -= 2;
-      if (score > 0 && d.type === 'Service') score += 1;
+      if (titleHit && d.type === 'Service') score += 1;
       return { href: d.href, title: d.title, text: d.text, type: d.type, score };
     })
     .filter((d) => d.score > 0)
@@ -68,11 +68,14 @@ export async function search(q: string, limit = 8): Promise<Hit[]> {
     .slice(0, limit);
 }
 
-/** Never show a 404: send unknown URLs to the closest real page, or to search results. */
-export async function bestRoute(path: string): Promise<string> {
-  const q = decodeURIComponent(path).replace(/[\/_\-.]+/g, ' ').replace(/\b(html?|php|aspx?)\b/g, '');
+/** Old or mistyped URLs go to the closest real page. Returns null when nothing is a confident match
+ *  (those get a helpful "page removed" screen with a 404, which is what Google needs to drop dead URLs). */
+export async function bestRoute(path: string): Promise<string | null> {
+  let q = path;
+  try { q = decodeURIComponent(path); } catch { /* keep raw */ }
+  q = q.replace(/[\/_\-.]+/g, ' ').replace(/\b(html?|php|aspx?)\b/g, '');
   const hits = await search(q, 3);
-  if (hits[0] && hits[0].score! >= 3) return hits[0].href;
-  const words = norm(q);
-  return words ? `/search?q=${encodeURIComponent(words)}` : '/';
+  const words = tokens(q).length;
+  if (hits[0] && hits[0].score! >= Math.max(3, Math.ceil(words * 1.5))) return hits[0].href;
+  return null;
 }

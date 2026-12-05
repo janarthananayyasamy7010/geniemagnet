@@ -133,7 +133,23 @@ The policies follow your rules (no refunds, no cancellations) and include what r
 - **Personal branding applications** at `/personal-branding-application` ask about experience, shoot availability, camera comfort, 6-month commitment and investment range. Each lead gets a fit score (out of 9); 7+ is marked **Qualified** in Dashboard → Leads.
 - **Starter content upgrades:** when new starter content ships, live sites receive it automatically — except anything you have edited in the dashboard.
 
-## 8. For developers
+## 8. Cleaning up after the old WordPress site
+The site now protects your domain's reputation automatically:
+- **Hacked and old WordPress URLs answer "410 Gone"** — `wp-admin`, `wp-login.php`, `.php` files, `/category/`, `/tag/`, `/author/`, date archives (`/2022/05/…`), `?p=`/`?s=` links, casino/pharma/loan/adult/crypto spam words, and Japanese/Chinese/Russian keyword-hack URLs. Google removes 410 URLs from its index fastest. (Tamil URLs are allowed.)
+- **Real old pages** such as `/about-us/` or `/contact-us` redirect permanently (308) to the matching new page.
+- **Anything else** shows a friendly "page removed" screen with search and links, and tells Google it is a 404.
+- **Your own list:** Dashboard → Brand, contact & payments → *Old URLs & redirects*. Paste spam URLs from Search Console to remove them, or add `/old -> /new` redirects.
+
+### One-time cleanup checklist
+1. **Hostinger → File Manager:** delete any old WordPress folders (`public_html`, subdomain folders) and unused databases. Run Hostinger's malware scanner.
+2. **Hostinger → Domains → DNS / Subdomains:** delete every subdomain you don't actively use. A forgotten subdomain is how sites get hijacked.
+3. **Change every password** (Hostinger, FTP/SFTP, databases, email, old WordPress users) and turn on 2-factor login for Hostinger, Google, Meta and GitHub.
+4. **Google Search Console** → add a *Domain* property (covers all subdomains) → check *Security issues* and *Manual actions*; if anything is listed, fix it and click *Request review*. Submit `https://geniemagnet.com/sitemap.xml`. Use *Removals* for urgent spam URLs.
+5. **Bing Webmaster Tools:** import from Search Console and submit the sitemap.
+6. **Email reputation (DNS):** SPF and DKIM are set for Hostinger Mail. Change DMARC from `p=none` to
+   `v=DMARC1; p=quarantine; rua=mailto:support@geniemagnet.com; adkim=r; aspf=r` once you've confirmed every service that sends email as @geniemagnet.com is listed in SPF.
+
+## 9. For developers
 
 ```bash
 npm install

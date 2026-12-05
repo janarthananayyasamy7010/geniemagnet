@@ -49,6 +49,8 @@ export const defaultSettings = {
   googleReviewsUrl: '',
   consultCredit: 'The full fee is credited to your first engagement if you work with us within 30 days.',
 
+  goneUrls: [] as string[],
+  redirects: [] as string[],
   ga4: '',
   metaPixel: '',
   gscVerification: '',

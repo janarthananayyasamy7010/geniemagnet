@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { notFound, redirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import PageHero from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
 import { getDoc } from '@/lib/store';
@@ -29,8 +29,22 @@ export default async function GenericPage({ params }: P) {
   const { slug } = await params;
   if (['api', '_next', 'admin'].includes(slug[0])) notFound();
   const d = await load(slug);
-  if (!d) redirect(await bestRoute(slug.join('/'))); // never a dead end: closest page or search results
   const s = await getSettings();
+  if (!d) {
+    const path = '/' + slug.join('/');
+    const lower = path.toLowerCase().replace(/\/$/, '');
+    // 1. URLs you listed as removed
+    if ((s.goneUrls || []).some((u) => { const g = u.trim().toLowerCase().replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, ''); return g && (g.endsWith('*') ? lower.startsWith(g.slice(0, -1)) : lower === g); })) notFound();
+    // 2. Your own redirects
+    for (const line of s.redirects || []) {
+      const [from, to] = line.split('->').map((x) => x.trim());
+      if (from && to && from.toLowerCase().replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, '') === lower) permanentRedirect(to);
+    }
+    // 3. Closest real page, if we are confident; otherwise a helpful "removed" page (404)
+    const best = await bestRoute(slug.join('/'));
+    if (best) permanentRedirect(best);
+    notFound();
+  }
   const p = d.data;
   const legal = p.kind === 'legal';
   return (

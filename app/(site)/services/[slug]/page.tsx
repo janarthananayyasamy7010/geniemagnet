@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { bestRoute } from '@/lib/search';
 import PageHero, { breadcrumbLd } from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: P) {
 export default async function Service({ params }: P) {
   const { slug } = await params;
   const d = await load(slug);
-  if (!d) redirect(await bestRoute(slug));
+  if (!d) { const best = await bestRoute(slug); if (best) permanentRedirect(best); notFound(); }
   const s = fillDeep(d.data, await getSettings());
   const isBranding = slug === 'authority-marketing-personal-branding';
   const others = (await safeList<any>('services')).filter((x) => x.slug !== slug).slice(0, 3);

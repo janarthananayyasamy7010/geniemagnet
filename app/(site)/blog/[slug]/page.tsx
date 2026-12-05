@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { redirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { bestRoute } from '@/lib/search';
 import CtaBand from '@/components/CtaBand';
 import { breadcrumbLd } from '@/components/PageHero';
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: P) {
 export default async function Post({ params }: P) {
   const { slug } = await params;
   const d = await getDoc<any>('posts', slug, { publicOnly: true }).catch(() => null);
-  if (!d) redirect(await bestRoute(slug));
+  if (!d) { const best = await bestRoute(slug); if (best) permanentRedirect(best); notFound(); }
   const p = d.data;
   const date = postDate(d);
   const html = md(p.body);

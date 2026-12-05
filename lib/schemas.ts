@@ -81,6 +81,10 @@ export const settingsFields: Field[] = [
   { name: 'financeName', label: 'Recommended personal finance tool', type: 'text', group: 'Software we use & recommend' },
   { name: 'financeUrl', label: 'Personal finance tool website', type: 'url', group: 'Software we use & recommend' },
 
+  { name: 'goneUrls', label: 'Old URLs to remove from Google (one per line)', type: 'list', group: 'Old URLs & redirects',
+    help: 'Paste spam or deleted URLs from Search Console. They answer “gone” so Google drops them. Use * at the end for a whole folder, e.g. /old-blog/*' },
+  { name: 'redirects', label: 'Redirects (one per line: /old-page -> /new-page)', type: 'list', group: 'Old URLs & redirects',
+    help: 'For real pages from the old site that people still visit or link to.' },
   { name: 'ga4', label: 'Google Analytics 4 ID (G-XXXX)', type: 'text', group: 'Tracking & search' },
   { name: 'metaPixel', label: 'Meta Pixel ID', type: 'text', group: 'Tracking & search' },
   { name: 'gscVerification', label: 'Google Search Console verification code', type: 'text', group: 'Tracking & search' },
